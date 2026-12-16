@@ -1,7 +1,8 @@
 'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-
+import Time from './Time';
 
 const footerSections = [
 {
@@ -42,68 +43,72 @@ links: [
 
 export default function Footer() {
 return (
-<footer className="
-border-t border-slate-200/60
-bg-linear-to-r
-from-[#eff6ff]
-via-[#F5F0FF]
-to-[#FFF1F5]
-">
-<div className="container mx-auto px-5 py-12 sm:px-8">
-
-{/* Footer content */}
-<div className="
-mb-10 grid grid-cols-1 gap-10
-sm:grid-cols-2
-lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]
-">
-
-{/* Brand */}
-<div>
-<Link
-href="/"
-aria-label="Matchly home"
-className="inline-block"
+<footer
+className="
+border-t border-slate-200/70
+bg-linear-to-r from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]
+"
 >
-<Image
-src="/images/matchly_pro.png"
-alt="Matchly"
-width={996}
-height={237}
-className="h-auto w-36"
-/>
-</Link>
+<div className="container mx-auto px-5 py-14 sm:px-8">
+{/* Main Footer Grid */}
+<div
+className="
+mb-12 grid grid-cols-1 gap-10
+sm:grid-cols-2
+lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:items-start lg:gap-8
+"
+>
+{/* Brand Column */}
+<div className="sm:col-span-2 lg:col-span-1">
+  <Link
+    href="/"
+    aria-label="Matchly home"
+    className="inline-block transition-opacity hover:opacity-90"
+  >
+    <Image
+      src="/images/matchly_pro.png"
+      alt="Matchly"
+      width={996}
+      height={237}
+      loading="eager"
+      className="h-auto w-36"
+    />
+  </Link>
 
-<h2 className="mt-4 text-xl font-bold text-slate-900">
-Meaningful connections start here.
+<h2 className="mt-5 text-lg font-bold tracking-tight text-slate-900">
+Intentional dating, built around real compatibility.
 </h2>
 
-<p className="mt-3 max-w-xs text-sm leading-6 text-black">
-Discover new connections, build meaningful relationships,
-and experience dating with guidance along the way.
+<p className="mt-2.5 max-w-sm text-sm leading-relaxed text-slate-600">
+Skip the endless swiping. Matchly pairs thoughtful prompts with
+guided insights to help you meet people who share your values and
+relationship goals.
 </p>
 
+<div className="mt-6 flex flex-wrap items-center gap-3">
 <Link
 href="/subscribe"
 className="
-mt-5 inline-flex items-center justify-center
-rounded-lg
+inline-flex items-center justify-center rounded-xl
 bg-linear-to-r from-blue-600 to-rose-500
-px-5 py-2.5
-text-sm font-semibold text-white
+px-5 py-2.5 text-sm font-semibold text-white
 shadow-md shadow-rose-500/20
 transition-all duration-300
-hover:brightness-110
+hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110
 "
 >
-Join Matchly
+Start Your Journey
 </Link>
+<span className="text-xs font-medium text-slate-500">
+Free to join • Verified profiles
+</span>
+</div>
 </div>
 
-{/* Footer navigation */}
+{/* Navigation Columns */}
 {footerSections.map((section) => (
-<div key={section.title}>
-<h3 className="mb-4 text-base font-bold text-black">
+<div key={section.title} className="lg:pt-12">
+<h3 className="mb-4 bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-lg font-bold uppercase tracking-wider text-transparent">
 {section.title}
 </h3>
 
@@ -114,9 +119,9 @@ Join Matchly
 <Link
 href={link.href}
 className="
-text-sm text-slate-900
-transition-colors duration-200
-hover:text-blue-700
+inline-block text-sm text-slate-600
+transition-all duration-200
+hover:translate-x-0.5 hover:text-blue-600
 "
 >
 {link.label}
@@ -125,35 +130,29 @@ hover:text-blue-700
 ))}
 </ul>
 ) : (
-<p className="text-sm text-black">
-Coming soon
-</p>
+<p className="text-sm text-slate-500">Coming soon</p>
 )}
 </div>
 ))}
 </div>
 
-{/* Bottom footer */}
-<div className="
-flex flex-col gap-4
-border-t border-slate-200
-pt-6
-text-center
-sm:flex-row sm:items-center sm:justify-between
-sm:text-left
-">
-<p className="text-sm text-black">
-&copy; *2030 Matchly.
-All rights reserved.
+{/* Bottom Bar */}
+<div
+className="
+flex flex-col gap-3
+border-t border-slate-200/80 pt-6
+text-center text-xs text-slate-500
+sm:flex-row sm:items-center sm:justify-between sm:text-left
+"
+>
+<p className="text-sm text-slate-600">
+<Time />
 </p>
 
-<div className="flex flex-wrap justify-center gap-5 text-sm sm:justify-end">
-<span className="text-black">
-Made for meaningful connections.
-</span>
+<p className="text-sm font-medium text-slate-700">
+Crafted with care for meaningful connections.
+</p>
 </div>
-</div>
-
 </div>
 </footer>
 );
