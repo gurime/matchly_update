@@ -4,32 +4,32 @@ import { NavMenuItem } from "../utils/Types";
 export const navMenuItems: NavMenuItem[] = [
 
 
+
 {
 id: "discover",
 label: "Discover",
 sections: [
 {
-id: "trending",
-label: "Trending",
+id: "people",
+label: "Discover People",
 links: [
-{ label: "Popular", href: "/discover/popular" },
+{ label: "For You", href: "/discover/for-you" },
 { label: "New Members", href: "/discover/new" },
+{ label: "Nearby", href: "/discover/nearby" },
 { label: "Online Now", href: "/discover/online" },
-{ label: "Recently Active", href: "/discover/active" },
 ],
 },
 {
-id: "matches",
+id: "search",
 label: "Find Matches",
 links: [
-{ label: "For You", href: "/discover/for-you" },
-{ label: "Nearby", href: "/discover/nearby" },
-{ label: "Recently Joined", href: "/discover/recently-joined" },
 { label: "Advanced Search", href: "/discover/search" },
 ],
 },
 ],
 },
+
+
 
 {
 id: "community",
@@ -40,34 +40,44 @@ id: "groups",
 label: "Dating Groups",
 links: [
 { label: "Explore Groups", href: "/community/groups" },
+{ label: "Suggested Groups", href: "/community/groups/suggested" },
 { label: "My Groups", href: "/community/groups/my-groups" },
+{ label: "Group Invitations", href: "/community/groups/invitations" },
 { label: "Create a Group", href: "/community/groups/create" },
 ],
 },
 {
-id: "categories",
+id: "communities",
 label: "Communities",
 links: [
-{ label: "Heterosexual Dating", href: "/community/heterosexual" },
-{ label: "Bisexual Dating", href: "/community/bisexual" },
-{ label: "Lesbian Dating", href: "/community/lesbian" },
-{ label: "Gay Dating", href: "/community/gay" },
-{ label: "Trans Dating", href: "/community/trans" },
-{ label: "Queer Community", href: "/community/queer" },
-{ label: "More Communities", href: "/community/explore" },
+{ label: "Explore Communities", href: "/community/explore" },
+{ label: "Recommended for You", href: "/community/recommended" },
+{ label: "Featured Communities", href: "/community/featured" },
+{ label: "Trending Communities", href: "/community/trending" },
+{ label: "New Communities", href: "/community/new" },
+{ label: "Browse by Interest", href: "/community/interests" },
+{ label: "Dating & Relationships", href: "/community/dating" },
+{ label: "LGBTQ+ Communities", href: "/community/lgbtq" },
+{ label: "Lifestyle Communities", href: "/community/lifestyle" },
+{ label: "Local Communities", href: "/community/local" },
+{ label: "My Communities", href: "/community/my-communities" },
+{ label: "Create a Community", href: "/community/create" },
 ],
 },
 {
 id: "activities",
 label: "Social Activities",
 links: [
-{ label: "Events", href: "/community/events" },
+{ label: "Explore Events", href: "/community/events" },
+{ label: "My Events", href: "/community/events/my-events" },
 { label: "Discussions", href: "/community/discussions" },
 { label: "Meetups", href: "/community/meetups" },
 ],
 },
 ],
 },
+
+
 
 {
 id: "guided-dating",
@@ -78,8 +88,6 @@ id: "journey",
 label: "My Dating Journey",
 links: [
 { label: "My Journey", href: "/journey" },
-{ label: "My Progress", href: "/journey/progress" },
-{ label: "Milestones", href: "/journey/milestones" },
 ],
 },
 {
@@ -88,20 +96,11 @@ label: "Dating Coaches",
 links: [
 { label: "Find a Coach", href: "/coaches" },
 { label: "My Coach", href: "/coaches/my-coach" },
-{ label: "Coaching Sessions", href: "/coaches/sessions" },
-],
-},
-{
-id: "relationship",
-label: "Relationship Guidance",
-links: [
-{ label: "Couple Space", href: "/journey/couple" },
-{ label: "Relationship Goals", href: "/journey/goals" },
-{ label: "Learning Resources", href: "/journey/resources" },
 ],
 },
 ],
 },
+
 
 {
 id: "messages",
