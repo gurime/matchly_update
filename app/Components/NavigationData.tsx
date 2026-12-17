@@ -46,6 +46,8 @@ links: [
 ],
 },
 
+
+
 {
 id: "activities",
 label: "Social Activities",
@@ -54,6 +56,37 @@ links: [
 { label: "My Events", href: "/community/events/my-events" },
 { label: "Discussions", href: "/community/discussions" },
 { label: "Meetups", href: "/community/meetups" },
+],
+},
+],
+},
+
+
+{
+id: "articles",
+label: "Dating Articles",
+sections: [
+{
+id: "discover-articles",
+label: "Explore Content",
+links: [
+{ label: "Explore Articles", href: "/articles" },
+{ label: "Popular Articles", href: "/articles/popular" },
+{ label: "Articles by Coaches", href: "/articles/coaches" },
+],
+},
+{
+id: "my-articles",
+label: "My Reading",
+links: [
+{ label: "Saved Articles", href: "/articles/saved" },
+],
+},
+{
+id: "premium-articles",
+label: "Exclusive Content",
+links: [
+{ label: "Premium Articles", href: "/articles/premium", premium: true },
 ],
 },
 ],
@@ -114,6 +147,7 @@ href: "/couples/journey",
 },
 ],
 },
+
 
 
 

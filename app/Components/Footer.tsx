@@ -24,9 +24,9 @@ links: [
 {
 title: 'Dating Resources',
 links: [
+{label: 'Resources', href: '/resources'},
 { label: 'Dating Advice', href: '/resources/dating-advice' },
 { label: 'Relationship Advice', href: '/resources/relationships' },
-{ label: 'Dating Tips', href: '/resources/tips' },
 ],
 },
 {
