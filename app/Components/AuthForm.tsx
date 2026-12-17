@@ -115,21 +115,28 @@ active
 }`;
 
 const freeFeatures = [
-"Create your Matchly profile",
+"Create and personalize your Matchly profile",
 "Browse member profiles",
+"Send up to 10 Shoutouts per day",
+"Match and chat with mutual connections",
 "Explore and join free communities",
-"Participate in selected community conversations",
+"Participate in community conversations",
+"Receive match and activity notifications",
 ];
 
 const premiumFeatures = [
-"Everything in Free Membership",
-"Personal Matchly dating coach",
-"Personalized dating guidance",
-"Guided dating journey and milestones",
-"Dedicated couple space when you're ready",
-"Relationship goals and progress support",
-"Matchly-funded dinner dates and outings at eligible journey milestones",
-"Continued support until you and your partner are ready to move forward independently",
+"Everything included in Free Membership",
+"Unlimited Shoutouts and connections",
+"See who's interested in you",
+"Advanced search and compatibility filters",
+"Create and manage your own communities",
+"Love Music: personalized music recommendations",
+"Personal Matchly dating coach and guidance",
+"Exclusive dating workshops and virtual events",
+"Personalized dating journey with relationship milestones",
+"Private couples space to connect and grow together",
+"Matchly-sponsored dates and experiences at eligible milestones",
+"Ongoing relationship guidance as your connection grows",
 ];
 
 return (
@@ -141,15 +148,17 @@ return (
 YOUR DATING JOURNEY STARTS HERE
 </span>
 
-<h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-Find connection.
-<span className="block bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+<p className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent text-3xl font-bold tracking-tight sm:text-4xl">
+Find connection. 
+<span className="text-slate-300 px-4">|</span>
+
+<span className=" bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
 Grow together.
 </span>
-</h1>
+</p>
 
 <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-Whether you're exploring new connections or looking for
+Whether you&lsquo;re exploring new connections or looking for
 guidance along the way, Matchly gives you a place to begin.
 </p>
 </div>
@@ -319,7 +328,7 @@ Explore Premium
 </button>
 
 <p className="relative mt-3 text-center text-xs text-slate-500">
-Upgrade when you're ready.
+Upgrade when you&apos;re ready.
 </p>
 </section>
 </div>
@@ -506,7 +515,7 @@ className="font-semibold text-blue-700 hover:underline"
 
 {/* Closing reassurance */}
 <p className="text-center text-xs leading-5 text-slate-500">
-Start with a free account. Explore Premium whenever you're ready
+Start with a free account. Explore Premium whenever you&apos;re ready
 for more personalized support.
 </p>
 </div>

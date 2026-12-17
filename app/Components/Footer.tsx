@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import Time from './Time';
 
 const footerSections = [
 {
@@ -60,20 +59,20 @@ lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:items-start lg:gap-8
 >
 {/* Brand Column */}
 <div className="sm:col-span-2 lg:col-span-1">
-  <Link
-    href="/"
-    aria-label="Matchly home"
-    className="inline-block transition-opacity hover:opacity-90"
-  >
-    <Image
-      src="/images/matchly_pro.png"
-      alt="Matchly"
-      width={996}
-      height={237}
-      loading="eager"
-      className="h-auto w-36"
-    />
-  </Link>
+<Link
+href="/"
+aria-label="Matchly home"
+className="inline-block transition-opacity hover:opacity-90"
+>
+<Image
+src="/images/matchly_pro.png"
+alt="Matchly"
+width={996}
+height={237}
+loading="eager"
+className="h-auto w-36"
+/>
+</Link>
 
 <h2 className="mt-5 text-lg font-bold tracking-tight text-slate-900">
 Intentional dating, built around real compatibility.
@@ -136,6 +135,8 @@ hover:translate-x-0.5 hover:text-blue-600
 ))}
 </div>
 
+
+
 {/* Bottom Bar */}
 <div
 className="
@@ -146,13 +147,14 @@ sm:flex-row sm:items-center sm:justify-between sm:text-left
 "
 >
 <p className="text-sm text-slate-600">
-<Time />
+&copy; 2026 Matchly. All rights reserved.
 </p>
 
 <p className="text-sm font-medium text-slate-700">
 Crafted with care for meaningful connections.
 </p>
 </div>
+
 </div>
 </footer>
 );

@@ -1,6 +1,5 @@
 import { NavMenuItem } from "../utils/Types";
 
-
 export const navMenuItems: NavMenuItem[] = [
 
 
@@ -23,7 +22,7 @@ links: [
 id: "search",
 label: "Find Matches",
 links: [
-{ label: "Advanced Search", href: "/discover/search" },
+{ label: "Advanced Search", href: "/discover/search",premium: true },
 ],
 },
 ],
@@ -43,27 +42,10 @@ links: [
 { label: "Suggested Groups", href: "/community/groups/suggested" },
 { label: "My Groups", href: "/community/groups/my-groups" },
 { label: "Group Invitations", href: "/community/groups/invitations" },
-{ label: "Create a Group", href: "/community/groups/create" },
+{ label: "Create a Group", href: "/community/groups/create", premium: true },
 ],
 },
-{
-id: "communities",
-label: "Communities",
-links: [
-{ label: "Explore Communities", href: "/community/explore" },
-{ label: "Recommended for You", href: "/community/recommended" },
-{ label: "Featured Communities", href: "/community/featured" },
-{ label: "Trending Communities", href: "/community/trending" },
-{ label: "New Communities", href: "/community/new" },
-{ label: "Browse by Interest", href: "/community/interests" },
-{ label: "Dating & Relationships", href: "/community/dating" },
-{ label: "LGBTQ+ Communities", href: "/community/lgbtq" },
-{ label: "Lifestyle Communities", href: "/community/lifestyle" },
-{ label: "Local Communities", href: "/community/local" },
-{ label: "My Communities", href: "/community/my-communities" },
-{ label: "Create a Community", href: "/community/create" },
-],
-},
+
 {
 id: "activities",
 label: "Social Activities",
@@ -82,24 +64,57 @@ links: [
 {
 id: "guided-dating",
 label: "Guided Dating",
+premium: true,
 sections: [
 {
 id: "journey",
 label: "My Dating Journey",
 links: [
-{ label: "My Journey", href: "/journey" },
+{
+label: "My Journey",
+href: "/journey",
+},
+{
+label: "Relationship Milestones",
+href: "/journey/milestones",
+},
+{
+label: "Relationship Goals",
+href: "/journey/goals",
+},
 ],
 },
 {
 id: "coaching",
-label: "Dating Coaches",
+label: "Dating Coaching",
 links: [
-{ label: "Find a Coach", href: "/coaches" },
-{ label: "My Coach", href: "/coaches/my-coach" },
-],
+{
+label: "Find a Coach",
+href: "/coaches",
+},
+{
+label: "My Coach",
+href: "/coaches/my-coach",
 },
 ],
 },
+{
+id: "couples",
+label: "For Couples",
+links: [
+{
+label: "Our Space",
+href: "/couples",
+},
+{
+label: "Our Journey",
+href: "/couples/journey",
+},
+],
+},
+],
+},
+
 
 
 {
