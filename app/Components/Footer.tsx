@@ -5,9 +5,9 @@ import Link from 'next/link';
 
 const footerSections = [
 {
-title: 'About Matchly',
+title: ' Matchly',
 links: [
-{ label: 'Our Story', href: '/about' },
+{ label: 'Our Story', href: '/our-story' },
 { label: 'How Matchly Works', href: '/how-it-works' },
 { label: 'Our Mission', href: '/mission' },
 ],
@@ -15,14 +15,15 @@ links: [
 {
 title: 'Get Help',
 links: [
-{ label: 'Help Center', href: '/help' },
-{ label: 'Contact Us', href: '/contact' },
-{ label: 'Frequently Asked Questions', href: '/faq' },
-{ label: 'Safety Tips', href: '/safety' },
+{ label: "Help Center", href: "/help" },
+{ label: "FAQs", href: "/help/faq" },
+{ label: "Safety Center", href: "/help/safety" },
+{ label: "Contact Us", href: "/help/contact" },
+{ label: "Community Guidelines", href: "/help/community-guidelines" },
 ],
 },
 {
-title: 'Dating Resources',
+title: ' Resources',
 links: [
 {label: 'Resources', href: '/resources'},
 { label: 'Dating Advice', href: '/resources/dating-advice' },
@@ -32,10 +33,9 @@ links: [
 {
 title: 'Legal',
 links: [
-{ label: 'Privacy Policy', href: '/privacy' },
-{ label: 'Terms of Service', href: '/terms' },
-{ label: 'Cookie Policy', href: '/privacy#cookies' },
-{ label: 'Community Guidelines', href: '/guidelines' },
+{ label: 'Privacy Policy', href: '/legal/privacy' },
+{ label: 'Terms of Service', href: '/legal/terms' },
+{ label: 'Cookie Policy', href: '/legal/cookies' },
 ],
 },
 ];
