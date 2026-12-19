@@ -2,12 +2,13 @@
 import Link from "next/link";
 import Navbar from "@/app/Components/Navbar";
 import Footer from "@/app/Components/Footer";
+
 import {
 Check,
 Heart,
 Sparkles,
 Users,
-GraduationCap,
+HeartHandshake,
 ArrowRight,
 MessageCircle,
 CalendarDays,
@@ -15,12 +16,13 @@ ShieldCheck,
 ClipboardCheck,
 Star,
 UserRound,
+GraduationCap,
 } from "lucide-react";
 
 const plans = [
 {
 name: "Free",
-subtitle: "Your journey starts here.",
+subtitle: "Find your connection.",
 price: "$0",
 period: "forever",
 description:
@@ -28,19 +30,20 @@ description:
 icon: Heart,
 popular: false,
 features: [
-"Create your dating profile",
+"Create and personalize your Matchly profile",
 "Browse member profiles",
-"Join free community spaces",
-"Access selected dating articles",
-"Connect with selected members",
-"Basic account support",
+"Send up to 10 Shoutouts per day",
+"Match and chat with mutual connections",
+"Explore and join free communities",
+"Participate in community conversations",
+"Receive match and activity notifications",
 ],
-button: "Create Free Account",
+button: "Get Started Free",
 href: "/subscribe",
 },
 {
 name: "Premium",
-subtitle: "Dating with a little more direction.",
+subtitle: "Find your connection. Grow together.",
 price: "$19.99",
 period: "per month",
 description:
@@ -48,39 +51,45 @@ description:
 icon: Sparkles,
 popular: true,
 features: [
-"Everything in Free",
-"Personal Matchly coach",
-"Personalized dating guidance",
-"Guided dating journey",
-"Milestones and progress tracking",
-"Couple space and relationship goals",
-"Premium dating and relationship resources",
-"Priority member support",
+"Everything included in Free Membership",
+"Unlimited Shoutouts and connections",
+"See who's interested in you",
+"Advanced search and compatibility filters",
+"Create and manage your own communities",
+"Love Music: personalized music recommendations",
+"Personal Matchly dating coach and guidance",
+"Exclusive dating workshops and virtual events",
+"Personalized dating journey with relationship milestones",
+"Private couples space to connect and grow together",
+"Matchly-sponsored dates and experiences at eligible milestones",
+"Ongoing relationship guidance as your connection grows",
 ],
-button: "Choose Premium",
-href: "/subscribe",
+button: "Go Premium",
+href: "/subscribe/checkout?plan=premium",
 },
 {
-name: "Coach",
-subtitle: "Tools to guide meaningful connections.",
-price: "$29.99",
-period: "per month",
+name: "Matchly Coach Partner",
+subtitle: "Guide connections. Inspire lasting relationships.",
+price: "$50",
+period: "Hour",
 description:
-"A professional workspace for coaches who want to guide members through their dating journeys.",
-icon: GraduationCap,
+"Join Matchly as a dating and relationship coach. Connect with members, provide personalized guidance, and help meaningful relationships grow.",
+icon: HeartHandshake,
+coachPartner: true,
 popular: false,
 features: [
-"Coach profile and professional listing",
-"Coach dashboard",
-"Client management tools",
-"Assign clients to guided journeys",
-"Track client milestones",
-"Manage coaching sessions",
-"Create dating and relationship articles",
-"Access coaching resources",
+"Professional coaching profile and directory listing",
+"Dedicated coach dashboard",
+"Connect with members seeking guidance",
+"Manage clients and coaching relationships",
+"Create personalized dating journeys",
+"Track relationship goals and milestones",
+"Schedule and manage coaching sessions",
+"Publish dating and relationship articles",
+"Access exclusive coaching resources",
 ],
-button: "Become a Coach",
-href: "/subscribe",
+button: "Apply to Become a Coach",
+href: "/coaches/partner",
 },
 ];
 
@@ -125,7 +134,6 @@ icon: UserRound,
 price: "$15",
 description:
 "Receive feedback on your dating profile, bio, photos, and how you present yourself.",
-
 },
 {
 name: "Dating Assessment",
@@ -133,7 +141,6 @@ icon: ClipboardCheck,
 price: "$10",
 description:
 "Explore your dating goals, identify areas for growth, and receive recommended next steps.",
-
 },
 {
 name: "Relationship Session",
@@ -141,7 +148,44 @@ icon: Heart,
 price: "$25",
 description:
 "Work with a coach on communication, expectations, and building healthy relationship goals.",
+},
+];
 
+const faqs = [
+{
+question: "Can I use Matchly for free?",
+answer:
+"Yes. The Free plan lets you create an account and explore selected Matchly features without a membership fee.",
+},
+{
+question: "Can I upgrade later?",
+answer:
+"Yes. You can start with Free and upgrade to Premium if you want additional features and guidance.",
+},
+{
+question: "What is a Matchly Coach Partner?",
+answer:
+"The Coach Partner opportunity is for professional dating and relationship coaches who want to join the Matchly coaching network and help members navigate their dating journeys.",
+},
+{
+question: "How can I become a Matchly Coach Partner?",
+answer:
+"Interested professionals can submit an application. Matchly can review their professional background, qualifications, and coaching experience before accepting them into the network.",
+},
+{
+question: "Does Premium include unlimited private coaching sessions?",
+answer:
+"Premium provides access to the Matchly guided coaching experience. Individual private coaching sessions may be offered separately, depending on coach availability and services.",
+},
+{
+question: "Can I purchase individual coaching services?",
+answer:
+"Yes. Matchly plans to offer individual services such as coaching sessions, dating profile reviews, and relationship guidance without requiring a monthly membership.",
+},
+{
+question: "Can I cancel a paid membership?",
+answer:
+"Membership cancellation terms will be provided during checkout once subscription billing is implemented.",
 },
 ];
 
@@ -151,7 +195,9 @@ return (
 <Navbar />
 
 <main className="min-h-screen bg-linear-to-b from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
-{/* Hero */}
+
+{/* HERO SECTION */}
+
 <section className="relative overflow-hidden px-6 pb-20 pt-20 md:pb-28 md:pt-28">
 <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-blue-300/20 blur-3xl" />
 <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-rose-300/30 blur-3xl" />
@@ -194,16 +240,19 @@ Get Started Free
 </div>
 </section>
 
-{/* Pricing */}
+{/* MEMBERSHIP PLANS */}
+
 <section id="plans" className="px-6 py-16 md:py-24">
 <div className="mx-auto max-w-7xl">
 <div className="mb-14 text-center">
 <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-500">
 Membership options
 </p>
+
 <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
 Choose your Matchly experience
 </h2>
+
 <p className="mx-auto mt-4 max-w-2xl text-slate-600">
 Start with the basics or unlock more tools and guidance
 as your journey develops.
@@ -213,24 +262,40 @@ as your journey develops.
 <div className="grid items-stretch gap-8 lg:grid-cols-3">
 {plans.map((plan) => {
 const Icon = plan.icon;
+const isCoach = plan.coachPartner === true;
 
 return (
 <article
 key={plan.name}
-className={`relative flex flex-col rounded-3xl border bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
-plan.popular
-? "border-2 border-rose-400 shadow-xl shadow-rose-100 lg:scale-105"
-: "border-slate-200"
+className={`relative flex flex-col rounded-3xl border p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+isCoach
+? "border-2 border-purple-300 bg-linear-to-br from-purple-50 via-violet-50 to-indigo-100 shadow-lg shadow-purple-100"
+: plan.popular
+? "border-2 border-rose-400 bg-white shadow-xl shadow-rose-100 lg:scale-105"
+: "border-slate-200 bg-white"
 }`}
 >
-{plan.popular && (
+{isCoach && (
+<div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-linear-to-r from-purple-600 to-indigo-600 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+Coaching Partnership
+</div>
+)}
+
+{plan.popular && !isCoach && (
 <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-linear-to-r from-blue-600 to-rose-500 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-md">
 Most Popular
 </div>
 )}
 
-<div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-blue-100 to-rose-100 text-blue-700">
+<div
+className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${
+isCoach
+? "bg-linear-to-br from-purple-200 to-indigo-200 text-purple-700"
+: "bg-linear-to-br from-blue-100 to-rose-100 text-blue-700"
+}`}
+>
 <Icon className="h-7 w-7" />
+
 </div>
 
 <h3 className="text-2xl font-bold text-slate-900">
@@ -241,6 +306,24 @@ Most Popular
 {plan.subtitle}
 </p>
 
+{isCoach ? (
+<div className="mt-6">
+<p className="text-2xl font-extrabold text-purple-700">
+Join Our Network
+</p>
+<div className="flex center">
+    <p className="text-2xl font-extrabold text-purple-500 pr-2">
+{plan.price }
+</p>
+<p className="text-2xl font-extrabold text-purple-500">
+{plan.period }
+</p></div>
+
+<p className="mt-1 text-sm text-purple-600">
+Professional coach application
+</p>
+</div>
+) : (
 <div className="mt-6 flex items-baseline gap-2">
 <span className="text-4xl font-extrabold tracking-tight text-slate-900">
 {plan.price}
@@ -249,12 +332,17 @@ Most Popular
 {plan.period}
 </span>
 </div>
+)}
 
 <p className="mt-5 min-h-16 text-sm leading-7 text-slate-600">
 {plan.description}
 </p>
 
-<div className="my-7 border-t border-slate-100" />
+<div
+className={`my-7 border-t ${
+isCoach ? "border-purple-200" : "border-slate-100"
+}`}
+/>
 
 <p className="mb-5 text-sm font-bold text-slate-900">
 What&apos;s included
@@ -266,7 +354,13 @@ What&apos;s included
 key={feature}
 className="flex items-start gap-3 text-sm leading-6 text-slate-600"
 >
-<span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+<span
+className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+isCoach
+? "bg-purple-100 text-purple-700"
+: "bg-emerald-50 text-emerald-600"
+}`}
+>
 <Check className="h-3.5 w-3.5" />
 </span>
 {feature}
@@ -277,7 +371,9 @@ className="flex items-start gap-3 text-sm leading-6 text-slate-600"
 <Link
 href={plan.href}
 className={`mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition ${
-plan.popular
+isCoach
+? "bg-linear-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:from-purple-700 hover:to-indigo-700"
+: plan.popular
 ? "bg-linear-to-r from-blue-600 to-rose-500 text-white shadow-md hover:shadow-lg"
 : "border border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50"
 }`}
@@ -297,9 +393,10 @@ before deciding whether a paid plan is right for you.
 </div>
 </section>
 
+{/* ONE-TIME SERVICES */}
 
-<section className="py-20 bg-white">
-<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section className="bg-white px-6 py-20">
+<div className="mx-auto max-w-7xl">
 <div className="mx-auto max-w-3xl text-center">
 <span className="text-sm font-semibold uppercase tracking-wider text-rose-500">
 Flexible Options
@@ -323,9 +420,9 @@ const Icon = service.icon;
 return (
 <div
 key={service.name}
-className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-<div className="flex items-center justify-between">
-
+className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+>
+<div className="flex items-center justify-between gap-3">
 <h3 className="text-lg font-bold text-slate-900">
 {service.name}
 </h3>
@@ -334,12 +431,12 @@ className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition
 
 <p className="mt-4 flex items-center gap-2 text-3xl font-bold text-blue-700">
 {service.price}
-<span className="ml-1 text-sm font-medium text-slate-500">
+<span className="text-sm font-medium text-slate-500">
 one-time
 </span>
 </p>
 
-<p className="mt-4 min-h-24 text-sm leading-7 text-slate-600">
+<p className="mt-4 flex-1 text-sm leading-7 text-slate-600">
 {service.description}
 </p>
 
@@ -355,13 +452,15 @@ Get Started
 </div>
 
 <p className="mt-8 text-center text-sm text-slate-500">
-Individual services are purchased separately. Availability,
-scheduling, and final pricing may vary by coach.
+Prices are proposed examples. Individual services are
+purchased separately. Availability, scheduling, and
+final pricing may vary by coach.
 </p>
 </div>
 </section>
 
-{/* Coaching */}
+{/* COACHING SECTION */}
+
 <section className="px-6 py-16 md:py-24">
 <div className="mx-auto grid max-w-6xl items-center gap-12 overflow-hidden rounded-4xl bg-linear-to-br from-blue-700 via-indigo-600 to-rose-500 p-8 text-white shadow-xl md:grid-cols-2 md:p-14">
 <div>
@@ -382,16 +481,16 @@ goals, and build healthy connections.
 
 <p className="mt-4 text-sm leading-7 text-blue-100">
 Prefer not to pay a monthly subscription? You can choose
-individual coaching sessions for just $25 per session.
-Get personalized guidance when you need it, without a
-recurring monthly commitment. Actual availability and
-services may vary by coach.
+individual coaching sessions. Get personalized guidance
+when you need it, without a recurring monthly commitment.
+Session pricing and availability may vary by coach.
 </p>
+
 <Link
-href="/subscribe"
+href="/coaches/my-coach"
 className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
 >
-Explore Matchly
+Explore Coaching
 <ArrowRight className="h-4 w-4" />
 </Link>
 </div>
@@ -438,13 +537,15 @@ Develop the confidence to move forward.
 </div>
 </section>
 
-{/* Benefits */}
+{/* BENEFITS */}
+
 <section className="px-6 py-16 md:py-24">
 <div className="mx-auto max-w-6xl">
 <div className="mb-12 text-center">
 <h2 className="text-3xl font-bold text-slate-900">
 What makes Matchly different?
 </h2>
+
 <p className="mt-4 text-slate-600">
 A thoughtful approach to dating and relationships.
 </p>
@@ -478,6 +579,7 @@ className="rounded-2xl border border-white bg-white/80 p-6 shadow-sm"
 </section>
 
 {/* FAQ */}
+
 <section className="px-6 py-16 md:py-24">
 <div className="mx-auto max-w-3xl">
 <div className="mb-12 text-center">
@@ -487,33 +589,7 @@ Frequently asked questions
 </div>
 
 <div className="space-y-4">
-{[
-{
-question: "Can I use Matchly for free?",
-answer:
-"Yes. The Free plan lets you create an account and explore selected Matchly features without a membership fee.",
-},
-{
-question: "Can I upgrade later?",
-answer:
-"Yes. The membership options are designed to let you start with Free and move to Premium if you want additional features.",
-},
-{
-question: "What is the Coach plan?",
-answer:
-"The Coach plan is intended for professionals who would use Matchly's coaching workspace to manage clients, sessions, and educational content.",
-},
-{
-question: "Is coaching included in Premium?",
-answer:
-"The proposed Premium plan includes access to a personal Matchly coach. Individual coaching services and session availability would be subject to the actual program offered.",
-},
-{
-question: "Can I cancel a paid membership?",
-answer:
-"Cancellation terms would be shown during checkout once membership billing is implemented.",
-},
-].map((item) => (
+{faqs.map((item) => (
 <details
 key={item.question}
 className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
@@ -524,6 +600,7 @@ className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
 +
 </span>
 </summary>
+
 <p className="mt-4 text-sm leading-7 text-slate-600">
 {item.answer}
 </p>
@@ -533,17 +610,19 @@ className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
 </div>
 </section>
 
+{/* FINAL CTA */}
 
-{/* Final CTA */}
 <section className="px-6 pb-24 pt-10">
 <div className="mx-auto max-w-4xl rounded-3xl border border-white bg-white/80 px-8 py-14 text-center shadow-sm">
 <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
 Your next chapter starts here.
 </h2>
+
 <p className="mx-auto mt-5 max-w-xl leading-8 text-slate-600">
 Join Matchly and take the first step toward more meaningful
 connections.
 </p>
+
 <Link
 href="/subscribe"
 className="mt-8 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-rose-500 px-8 py-4 font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
@@ -553,6 +632,7 @@ Start Your Journey
 </Link>
 </div>
 </section>
+
 </main>
 
 <Footer />

@@ -24,6 +24,7 @@ const router = useRouter();
 
 const [mode, setMode] = useState<Mode>(initialMode);
 const [firstName, setFirstName] = useState("");
+const [lastName, setLastName] = useState("");
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 const [loading, setLoading] = useState(false);
@@ -72,6 +73,7 @@ password,
 options: {
 data: {
 first_name: firstName.trim(),
+last_name: lastName.trim(),
 },
 emailRedirectTo: `${window.location.origin}${AFTER_AUTH_PATH}`,
 },
@@ -395,7 +397,7 @@ className="space-y-4"
 htmlFor="first-name"
 className="mb-1.5 block text-sm font-medium text-slate-700"
 >
-First name
+First Name
 </label>
 
 <input
@@ -405,6 +407,23 @@ required
 autoComplete="given-name"
 value={firstName}
 onChange={(e) => setFirstName(e.target.value)}
+className={inputClass}
+/>
+
+
+<label
+htmlFor="first-name"
+className="mb-1.5 block text-sm font-medium text-slate-700"
+>
+Last Name
+</label>
+<input
+id="last-name"
+type="text"
+required
+autoComplete="given-name"
+value={lastName}
+onChange={(e) => setLastName(e.target.value)}
 className={inputClass}
 />
 </div>
