@@ -699,7 +699,7 @@ saved.
 
 {/* FINAL CTA */}
 <section className="px-6 py-20">
-<div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-700 to-rose-600 px-8 py-14 text-center text-white shadow-xl sm:px-14">
+<div className="mx-auto max-w-5xl rounded-3xl bg-linear-to-r from-purple-700 via-indigo-700 to-rose-600 px-8 py-14 text-center text-white shadow-xl sm:px-14">
 <Sparkles className="mx-auto" size={34} />
 <h2 className="mt-5 text-3xl font-bold sm:text-4xl">
 Help Make Meaningful Connections Possible
