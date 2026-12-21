@@ -79,7 +79,7 @@ return (
 
 <main className="bg-white text-slate-800">
 {/* Hero */}
-<section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-rose-50">
+<section className="relative overflow-hidden bg-linear-to-br from-blue-50 via-white to-rose-50">
 <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-rose-200/30 blur-3xl" />
 <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl" />
 
@@ -90,13 +90,13 @@ THE MATCHLY RELATIONSHIP GUIDE
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
 Dating With Purpose.
-<span className="block bg-gradient-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+<span className="block bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
 Connecting With Confidence.
 </span>
 </h1>
 
 <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-Meaningful relationships don't happen by accident. They are
+Meaningful relationships don&apos;t happen by accident. They are
 built through self-awareness, intentional dating, honest
 communication, and mutual understanding. Let us help you
 approach your dating journey with clarity and confidence.
@@ -105,7 +105,7 @@ approach your dating journey with clarity and confidence.
 <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
 <Link
 href="/community/groups"
-className="rounded-full bg-gradient-to-r from-blue-600 to-rose-500 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-200/50 transition hover:opacity-90"
+className="rounded-full bg-linear-to-r from-blue-600 to-rose-500 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-200/50 transition hover:opacity-90"
 >
 Start Your Journey
 </Link>
@@ -190,7 +190,7 @@ className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition
 
 <div className="mt-6 rounded-xl bg-blue-50 p-4">
 <p className="text-sm font-semibold text-blue-800">
-Coach's Insight
+Coach&apos;s Insight
 </p>
 <p className="mt-2 text-sm leading-6 text-slate-600">
 {topic.takeaway}
@@ -270,7 +270,7 @@ your safety and seek appropriate support.
 </section>
 
 {/* First date guidance */}
-<section className="bg-gradient-to-br from-blue-50 to-rose-50 px-6 py-20">
+<section className="bg-linear-to-br from-blue-50 to-rose-50 px-6 py-20">
 <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
 <div>
 <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
@@ -327,13 +327,13 @@ Your First-Date Checklist
 
 {/* Matchly coaching */}
 <section className="px-6 py-24">
-<div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-r from-blue-600 to-rose-500 px-8 py-14 text-center text-white shadow-xl sm:px-14">
+<div className="mx-auto max-w-5xl rounded-3xl bg-linear-to-r from-blue-600 to-rose-500 px-8 py-14 text-center text-white shadow-xl sm:px-14">
 <span className="text-sm font-bold uppercase tracking-widest text-white/80">
 Dating Is a Journey
 </span>
 
 <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-bold sm:text-4xl">
-You Don't Have to Figure Everything Out Alone.
+You Don&apos;t Have to Figure Everything Out Alone.
 </h2>
 
 <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/90">
@@ -345,14 +345,14 @@ and support as they build a connection.
 
 <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
 <Link
-href="/subscribe"
+href="/subscribe/premium"
 className="rounded-full bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
 >
 Explore Matchly Coaching
 </Link>
 
 <Link
-href="/community/groups"
+href="/community"
 className="rounded-full border border-white/60 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
 >
 Join the Community
@@ -375,7 +375,7 @@ possibilities, communicate honestly, and give meaningful
 connections the time they deserve.
 </p>
 
-<p className="mt-6 font-semibold text-transparent bg-gradient-to-r from-blue-600 to-rose-500 bg-clip-text">
+<p className="mt-6 font-semibold text-transparent bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text">
 Your journey. Your growth. Your connection. Your Matchly.
 </p>
 </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState,Suspense } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -69,7 +69,7 @@ return (
 );
 }
 
-export default function Navbar() {
+function NavbarContent() {
 const router = useRouter();
 const pathname = usePathname();
 
@@ -87,7 +87,8 @@ const [prevPathname, setPrevPathname] = useState(pathname);
 const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 const navRef = useRef<HTMLElement>(null);
 const searchInputRef = useRef<HTMLInputElement>(null);
-
+// app_metadata can only be changed server-side, so users can't grant this to themselves.
+const isPremium = user?.app_metadata?.is_premium === true;
 // Close menus when the route changes.
 if (pathname !== prevPathname) {
 setPrevPathname(pathname);
@@ -275,14 +276,18 @@ loading="eager"
 const open = openMenu === item.id;
 const active = isActive(item);
 
-if (item.disabled) {
+const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
+
+if (item.disabled || locked) {
 return (
 <li key={item.id}>
 <span
 aria-disabled="true"
-className={`${triggerBase} cursor-not-allowed text-slate-900`}
+title={locked ? "Available with Premium" : undefined}
+className={`${triggerBase} cursor-not-allowed text-slate-400`}
 >
 {item.label}
+{locked && <PremiumBadge />}
 </span>
 </li>
 );
@@ -307,8 +312,9 @@ open || active
 }`}
 >
 {item.label}
-{PREMIUM_MENUS.has(item.id) && <PremiumBadge />}
-<Chevron open={open} />
+{PREMIUM_MENUS.has(item.id) && !isPremium && (
+<PremiumBadge />
+)}<Chevron open={open} />
 </button>
 
 {open && (
@@ -333,12 +339,25 @@ className={index > 0 ? "mt-5 border-t border-white/10 pt-5" : ""}
 {section.label}
 </p>
 
+
+
 <ul className="space-y-0.5">
 {section.links.map((link) => {
 const current = pathname === link.href;
+const locked = link.premium === true && !isPremium;
 
 return (
 <li key={link.href}>
+{locked ? (
+<span
+aria-disabled="true"
+title="Premium membership required"
+className="flex cursor-not-allowed items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-white/50"
+>
+{link.label}
+<PremiumBadge variant="light" />
+</span>
+) : (
 <Link
 href={link.href}
 aria-current={current ? "page" : undefined}
@@ -349,14 +368,14 @@ current
 }`}
 >
 {link.label}
-{link.premium && (
-<PremiumBadge variant={current ? "gradient" : "light"} />
-)}
 </Link>
+)}
 </li>
 );
 })}
 </ul>
+
+
 </div>
 ))}
 </div>
@@ -526,15 +545,18 @@ border-t border-slate-200 bg-white md:hidden
 <ul className="px-4 py-2">
 {items.map((item) => {
 const expanded = mobileSection === item.id;
-
+const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
 const rowClass =
 "flex w-full items-center justify-between py-3.5 text-left text-base font-medium";
 
 return (
 <li key={item.id} className="border-b border-slate-100 last:border-0">
-{item.disabled ? (
+{item.disabled || locked ? (
 <span aria-disabled="true" className={`${rowClass} text-slate-400`}>
+<span className="flex items-center gap-2">
 {item.label}
+{locked && <PremiumBadge />}
+</span>
 </span>
 ) : (
 <>
@@ -546,8 +568,9 @@ className={`${rowClass} text-slate-900`}
 >
 <span className="flex items-center gap-2">
 {item.label}
-{PREMIUM_MENUS.has(item.id) && <PremiumBadge />}
-</span>
+{PREMIUM_MENUS.has(item.id) && !isPremium && (
+<PremiumBadge />
+)}</span>
 <Chevron open={expanded} />
 </button>
 
@@ -559,24 +582,42 @@ className={`${rowClass} text-slate-900`}
 {section.label}
 </p>
 
+
 <ul>
-{section.links.map((link) => (
+{section.links.map((link) => {
+const locked = link.premium === true && !isPremium;
+const current = pathname === link.href;
+
+return (
 <li key={link.href}>
+{locked ? (
+<span
+aria-disabled="true"
+title="Premium membership required"
+className="flex cursor-not-allowed items-center justify-between gap-3 rounded-md px-2 py-2 text-sm text-slate-400"
+>
+{link.label}
+<PremiumBadge />
+</span>
+) : (
 <Link
 href={link.href}
 onClick={() => setMobileOpen(false)}
-className="
-flex items-center justify-between gap-3 rounded-md px-2 py-2
-text-sm text-slate-700
-hover:bg-slate-50
-"
+aria-current={current ? "page" : undefined}
+className={`flex items-center justify-between gap-3 rounded-md px-2 py-2 text-sm transition-colors ${
+current
+? "bg-blue-50 font-semibold text-blue-700"
+: "text-slate-700 hover:bg-slate-50"
+}`}
 >
 {link.label}
-{link.premium && <PremiumBadge />}
 </Link>
+)}
 </li>
-))}
+);
+})}
 </ul>
+
 </div>
 ))}
 </div>
@@ -657,4 +698,30 @@ Start Your Journey
 )}
 </header>
 );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={<NavbarFallback />}>
+      <NavbarContent />
+    </Suspense>
+  );
+}
+
+// Shown while the URL is loading. Same height as the navbar, so the page doesn't jump.
+function NavbarFallback() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-linear-to-r from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+        <Image
+          src="/images/matchly_pro.png"
+          alt="Matchly"
+          width={996}
+          height={237}
+          className="h-auto w-28 sm:w-32"
+          loading="eager"
+        />
+      </div>
+    </header>
+  );
 }

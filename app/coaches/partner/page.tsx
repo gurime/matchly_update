@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
 import {
@@ -378,15 +377,15 @@ Our shared values
 </p>
 <div className="mt-4 flex flex-wrap gap-2">
 {[ "Empathy",
-  "Respect",
-  "Trust",
-  "Growth",
-  "Connection",
-  "Compassion",
-  "Integrity",
-  "Authenticity",
-  "Communication",
-  "Inclusivity",].map(
+"Respect",
+"Trust",
+"Growth",
+"Connection",
+"Compassion",
+"Integrity",
+"Authenticity",
+"Communication",
+"Inclusivity",].map(
 (value) => (
 <span
 key={value}
@@ -493,7 +492,8 @@ Support each person&apos;s goals without judgment or pressure.
 <div className="mx-auto max-w-4xl">
 <div className="text-center">
 <span className="text-sm font-bold uppercase tracking-widest text-purple-600">
-Take the Next Step
+Take the Next Step <br />
+$50 - Hour
 </span>
 <h2 className="mt-4 text-3xl font-bold text-gray-900 sm:text-4xl">
 Apply to Become a Coach Partner
@@ -511,7 +511,7 @@ to the Matchly experience.
 <CheckCircle2 size={34} />
 </div>
 <h3 className="mt-6 text-2xl font-bold text-gray-900">
-Demo Application Complete
+Application Complete
 </h3>
 <p className="mx-auto mt-3 max-w-lg leading-7 text-gray-600">
 The form interaction is working, but this demo does not
@@ -572,6 +572,7 @@ className="mb-2 block text-sm font-semibold text-gray-700"
 >
 Coaching Specialty *
 </label>
+
 <select
 id="coachType"
 name="coachType"
@@ -580,16 +581,41 @@ defaultValue=""
 className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
 >
 <option value="" disabled>
-Select your specialty
+Select your specialty 
 </option>
-<option>Dating Coach</option>
-<option>Relationship Coach</option>
-<option>Communication Coach</option>
-<option>Personal Development Coach</option>
-<option>Other</option>
+
+<optgroup label="Dating">
+<option value="dating-coaching">Dating Coaching</option>
+<option value="online-dating">Online Dating & Dating Apps</option>
+<option value="first-dates">First Dates & Dating Confidence</option>
+<option value="singles-coaching">Singles Coaching</option>
+</optgroup>
+
+<optgroup label="Relationships">
+<option value="relationship-coaching">Relationship Coaching</option>
+<option value="marriage">Marriage & Long-Term Relationships</option>
+<option value="relationship-growth">Relationship Growth</option>
+<option value="marriage-preparation">Marriage Preparation</option>
+</optgroup>
+
+<optgroup label="Communication & Connection">
+<option value="communication">Communication Skills</option>
+<option value="conflict-resolution">Conflict Resolution</option>
+<option value="trust">Rebuilding Trust</option>
+<option value="intimacy">Intimacy & Connection</option>
+<option value="boundaries">Healthy Relationships & Boundaries</option>
+</optgroup>
+
+<optgroup label="Personal Growth">
+<option value="breakups">Breakups & Healing</option>
+<option value="self-confidence">Self-Love & Self-Confidence</option>
+<option value="personal-development">Personal Development</option>
+<option value="emotional-intelligence">Emotional Intelligence</option>
+</optgroup>
+
+<option value="other">Other</option>
 </select>
 </div>
-
 <div>
 <label
 htmlFor="experience"
@@ -674,8 +700,7 @@ className="mt-1 h-4 w-4 accent-purple-600"
 />
 <span>
 I confirm that the information I provide is accurate
-and understand that this is a demonstration application
-form.
+and truthful
 </span>
 </label>
 
@@ -683,13 +708,12 @@ form.
 type="submit"
 className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-7 py-4 font-semibold text-white shadow-lg shadow-purple-100 transition hover:-translate-y-0.5 hover:bg-purple-700"
 >
-Submit Demo Application
+Submit Application
 <Send size={18} />
 </button>
 
-<p className="text-center text-xs leading-5 text-gray-400">
-Demo only: information entered here is not transmitted or
-saved.
+<p className="text-center text-xs leading-5 text-gray-900">
+Thanks for your interest in Matchly!
 </p>
 </form>
 )}

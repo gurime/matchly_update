@@ -16,7 +16,6 @@ ShieldCheck,
 ClipboardCheck,
 Star,
 UserRound,
-GraduationCap,
 } from "lucide-react";
 
 const plans = [
@@ -88,9 +87,9 @@ features: [
 "Publish dating and relationship articles",
 "Access exclusive coaching resources",
 ],
-button: "Apply to Become a Coach",
-href: "/coaches/partner",
-},
+button: "Become a Coach Partner",
+href: "/coaches/partner"
+}
 ];
 
 const benefits = [
@@ -127,6 +126,8 @@ icon: MessageCircle,
 price: "$25",
 description:
 "Get personalized dating advice and guidance from a Matchly coach in an individual session.",
+slug:"coaching",
+
 },
 {
 name: "Dating Profile Review",
@@ -134,6 +135,7 @@ icon: UserRound,
 price: "$15",
 description:
 "Receive feedback on your dating profile, bio, photos, and how you present yourself.",
+slug: "profile-review"
 },
 {
 name: "Dating Assessment",
@@ -141,6 +143,7 @@ icon: ClipboardCheck,
 price: "$10",
 description:
 "Explore your dating goals, identify areas for growth, and receive recommended next steps.",
+slug: 'assessment'
 },
 {
 name: "Relationship Session",
@@ -148,6 +151,7 @@ icon: Heart,
 price: "$25",
 description:
 "Work with a coach on communication, expectations, and building healthy relationship goals.",
+slug: "relationship"
 },
 ];
 
@@ -441,7 +445,7 @@ one-time
 </p>
 
 <Link
-href="/subscribe"
+href={`/subscribe/checkout?plan=${service.slug}`}
 className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-linear-to-r from-blue-600 to-rose-500 px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
 >
 Get Started
@@ -487,7 +491,7 @@ Session pricing and availability may vary by coach.
 </p>
 
 <Link
-href="/coaches/my-coach"
+href="/coaches"
 className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
 >
 Explore Coaching
