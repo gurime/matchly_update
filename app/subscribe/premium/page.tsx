@@ -490,13 +490,13 @@ when you need it, without a recurring monthly commitment.
 Session pricing and availability may vary by coach.
 </p>
 
-<Link
+{/* <Link
 href="/coaches"
 className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
 >
 Explore Coaching
 <ArrowRight className="h-4 w-4" />
-</Link>
+</Link> */}
 </div>
 
 <div className="rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-sm">

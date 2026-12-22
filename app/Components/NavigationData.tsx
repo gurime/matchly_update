@@ -2,10 +2,6 @@ import { NavMenuItem } from "../utils/Types";
 
 export const navMenuItems: NavMenuItem[] = [
 
-// {
-// id: "matchly",
-// label: "Matchly Coaches"
-// }
 
 
 {

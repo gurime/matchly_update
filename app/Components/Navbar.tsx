@@ -13,6 +13,7 @@ import {
 getSupabaseBrowserClient,
 hasSupabaseConfig,
 } from "../utils/supabase/client";
+import { Lock } from "lucide-react";
 
 // Menus that only make sense once someone is signed in.
 const MEMBER_ONLY = new Set(["messages", "profile"]);
@@ -226,12 +227,22 @@ const items: NavMenuItem[] = navMenuItems.filter(
 );
 
 // Determine whether a navigation item is active.
-const isActive = (item: NavMenuItem) =>
-item.sections.some((section) =>
+const isActive = (item: NavMenuItem) => {
+if (item.href) {
+return (
+pathname === item.href ||
+pathname.startsWith(item.href + "/")
+);
+}
+
+return (item.sections ?? []).some((section) =>
 section.links.some(
-(link) => pathname === link.href || pathname.startsWith(link.href + "/")
+(link) =>
+pathname === link.href ||
+pathname.startsWith(link.href + "/")
 )
 );
+};
 
 const triggerBase =
 "flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
@@ -272,6 +283,16 @@ loading="eager"
 
 {/* Desktop menu */}
 <ul className="hidden items-center gap-1 md:flex">
+<Link
+href={isPremium ? "/coaches" : "/subscribe/premium"}
+className="flex items-center gap-2 py-3.5 text-base font-medium"
+>
+<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+Matchly Coaches
+</span>
+
+{!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
+</Link>
 {items.map((item) => {
 const open = openMenu === item.id;
 const active = isActive(item);
@@ -279,6 +300,22 @@ const active = isActive(item);
 const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
 
 if (item.disabled || locked) {
+if (item.href) {
+return (
+<li key={item.id}>
+<Link
+href={item.href}
+className={`${triggerBase} ${
+active
+? "bg-slate-100 text-slate-900"
+: "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+}`}
+>
+{item.label}
+</Link>
+</li>
+);
+}
 return (
 <li key={item.id}>
 <span
@@ -330,8 +367,7 @@ rounded-2xl border border-white/20
 bg-linear-to-br from-blue-600 via-indigo-500 to-rose-500
 p-5 shadow-xl shadow-blue-500/15 ${item.panelWidth ?? "w-72"}`}
 >
-{item.sections.map((section, index) => (
-<div
+{(item.sections ?? []).map((section, index) => (<div
 key={section.id}
 className={index > 0 ? "mt-5 border-t border-white/10 pt-5" : ""}
 >
@@ -342,6 +378,8 @@ className={index > 0 ? "mt-5 border-t border-white/10 pt-5" : ""}
 
 
 <ul className="space-y-0.5">
+
+
 {section.links.map((link) => {
 const current = pathname === link.href;
 const locked = link.premium === true && !isPremium;
@@ -543,12 +581,37 @@ border-t border-slate-200 bg-white md:hidden
 "
 >
 <ul className="px-4 py-2">
+<Link
+href={isPremium ? "/coaches" : "/subscribe/premium"}
+className="flex items-center gap-2 py-3.5 text-base font-medium"
+>
+<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+Matchly Coaches
+</span>
+
+{!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
+</Link>
 {items.map((item) => {
 const expanded = mobileSection === item.id;
 const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
 const rowClass =
 "flex w-full items-center justify-between py-3.5 text-left text-base font-medium";
-
+if (item.href && !item.disabled && !locked) {
+return (
+<li
+key={item.id}
+className="border-b border-slate-100 last:border-0"
+>
+<Link
+href={item.href}
+onClick={() => setMobileOpen(false)}
+className="flex items-center py-3.5 text-base font-medium text-slate-900"
+>
+{item.label}
+</Link>
+</li>
+);
+}
 return (
 <li key={item.id} className="border-b border-slate-100 last:border-0">
 {item.disabled || locked ? (
@@ -576,7 +639,7 @@ className={`${rowClass} text-slate-900`}
 
 {expanded && (
 <div className="pb-3">
-{item.sections.map((section) => (
+{(item.sections ?? []).map((section) => (
 <div key={section.id} className="mb-3 pl-2">
 <p className="mb-1 text-sm font-semibold text-slate-500">
 {section.label}
@@ -701,27 +764,27 @@ Start Your Journey
 }
 
 export default function Navbar() {
-  return (
-    <Suspense fallback={<NavbarFallback />}>
-      <NavbarContent />
-    </Suspense>
-  );
+return (
+<Suspense fallback={<NavbarFallback />}>
+<NavbarContent />
+</Suspense>
+);
 }
 
 // Shown while the URL is loading. Same height as the navbar, so the page doesn't jump.
 function NavbarFallback() {
-  return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-linear-to-r from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
-      <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-        <Image
-          src="/images/matchly_pro.png"
-          alt="Matchly"
-          width={996}
-          height={237}
-          className="h-auto w-28 sm:w-32"
-          loading="eager"
-        />
-      </div>
-    </header>
-  );
+return (
+<header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-linear-to-r from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
+<div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+<Image
+src="/images/matchly_pro.png"
+alt="Matchly"
+width={996}
+height={237}
+className="h-auto w-28 sm:w-32"
+loading="eager"
+/>
+</div>
+</header>
+);
 }

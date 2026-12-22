@@ -4,67 +4,16 @@ import { notFound } from "next/navigation";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
 import { Suspense } from "react";
+import { coaches } from "@/app/utils/coaches";
 import {
 ArrowLeft,
 ArrowRight,
-Heart,
-MessageCircle,
-Sparkles,
 Award,
 CalendarDays,
 Loader2,
 } from "lucide-react";
 
-const coaches = [
-{
-slug: "jordan-miller",
-name: "Jordan Miller",
-title: "Dating & Confidence Coach",
-specialty: "Dating & Confidence",
-icon: Heart,
-bio: "Jordan helps singles build confidence, approach dating with intention, and develop meaningful connections. His coaching focuses on self-awareness, dating confidence, and creating healthier dating habits.",
-approach:
-"A supportive, practical approach that helps clients understand their dating goals and take meaningful steps toward building connections.",
-specialties: [
-"Dating Confidence",
-"Online Dating",
-"First Dates",
-"Building Meaningful Connections",
-],
-},
-{
-slug: "alexis-brooks",
-name: "Alexis Brooks",
-title: "Relationship & Communication Coach",
-specialty: "Relationships & Communication",
-icon: MessageCircle,
-bio: "Alexis helps individuals and couples strengthen communication, develop healthy boundaries, and build stronger relationships through intentional connection.",
-approach:
-"A thoughtful approach centered on communication, mutual understanding, and healthy relationship habits.",
-specialties: [
-"Relationship Growth",
-"Communication Skills",
-"Healthy Boundaries",
-"Conflict Resolution",
-],
-},
-{
-slug: "morgan-reed",
-name: "Morgan Reed",
-title: "Personal Development Coach",
-specialty: "Personal Development",
-icon: Sparkles,
-bio: "Morgan encourages individuals to develop self-awareness, confidence, and personal growth as they navigate dating and relationships.",
-approach:
-"A growth-focused approach that encourages self-reflection, confidence, and healthier relationship decisions.",
-specialties: [
-"Self-Confidence",
-"Personal Development",
-"Emotional Intelligence",
-"Self-Awareness",
-],
-},
-];
+
 
 
 
@@ -106,7 +55,6 @@ if (!coach) {
 notFound();
 }
 
-const Icon = coach.icon;
 
 return (
 <>
@@ -123,9 +71,13 @@ Back to Coaches
 </Link>
 
 <div className="mt-10 rounded-3xl border border-gray-100 bg-white p-8 shadow-sm md:p-12">
-<div className="flex flex-col gap-8 md:flex-row md:items-center">
-<div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-3xl bg-purple-100 text-purple-600">
-<Icon className="h-14 w-14" />
+<div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <div className="h-40 w-40 shrink-0 overflow-hidden rounded-3xl bg-purple-100 shadow-md">
+  <img
+    src={coach.image}
+    alt={`Portrait of ${coach.name}`}
+    className="h-full w-full object-cover"
+  />
 </div>
 
 <div>
