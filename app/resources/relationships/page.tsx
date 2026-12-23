@@ -109,7 +109,7 @@ return (
 
 <div className="relative mx-auto max-w-6xl px-6 py-24 text-center sm:py-32">
 <span className="inline-flex rounded-full border border-rose-200 bg-white/80 px-4 py-2 text-sm font-semibold text-rose-600">
-THE MATCHLY RELATIONSHIP GUIDE
+THE Matchli RELATIONSHIP GUIDE
 </span>
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -217,7 +217,7 @@ className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition
 
 <div className="mt-6 rounded-xl bg-blue-50 p-4">
 <p className="text-sm font-semibold text-blue-800">
-Coach's Insight
+Coach&apos;s Insight
 </p>
 <p className="mt-2 text-sm leading-6 text-slate-600">
 {topic.insight}
@@ -286,7 +286,7 @@ Growing Through Challenges
 </span>
 
 <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-Disagreements Don't Have to Become Disconnection.
+Disagreements Don&apos;t Have to Become Disconnection.
 </h2>
 
 <p className="mt-6 leading-8 text-slate-600">
@@ -300,7 +300,7 @@ with another person.
 Healthy conflict resolution is about addressing the
 problem without attacking the person. It requires
 patience, accountability, empathy, and a genuine
-willingness to understand each other's perspective.
+willingness to understand each other&apos;s perspective.
 </p>
 
 <p className="mt-4 leading-8 text-slate-600">
@@ -417,11 +417,11 @@ and mutual effort can improve.
 </div>
 </section>
 
-{/* Matchly coaching CTA */}
+{/* Matchli coaching CTA */}
 <section className="px-6 pb-24">
 <div className="mx-auto max-w-5xl rounded-3xl bg-linear-to-r from-blue-600 to-rose-500 px-8 py-14 text-center text-white shadow-xl sm:px-14">
 <span className="text-sm font-bold uppercase tracking-widest text-white/80">
-Grow Together With Matchly
+Grow Together With Matchli
 </span>
 
 <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-bold sm:text-4xl">
@@ -430,8 +430,8 @@ Investing In.
 </h2>
 
 <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/90">
-You don't have to navigate every stage of your
-relationship without guidance. Matchly brings personalized
+You don&apos;t have to navigate every stage of your
+relationship without guidance. Matchli brings personalized
 coaching, relationship milestones, and meaningful support
 together to help members develop stronger connections.
 </p>
@@ -447,7 +447,7 @@ with greater understanding and intention.
 href="/subscribe"
 className="rounded-full bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
 >
-Explore Matchly Coaching
+Explore Matchli Coaching
 </Link>
 
 <Link
@@ -464,7 +464,7 @@ Join the Community
 <section className="border-t border-slate-100 px-6 py-16 text-center">
 <div className="mx-auto max-w-3xl">
 <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-Love Is More Than Finding Each Other. It's Learning to
+Love Is More Than Finding Each Other. It&apos;s Learning to
 Grow Together.
 </h2>
 
@@ -477,7 +477,7 @@ something meaningful together.
 </p>
 
 <p className="mt-6 font-semibold bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-Your journey. Your growth. Your connection. Your Matchly.
+Your journey. Your growth. Your connection. Your Matchli.
 </p>
 </div>
 </section>

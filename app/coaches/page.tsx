@@ -29,7 +29,7 @@ return (
 <div className="relative mx-auto max-w-5xl text-center">
 <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-rose-100">
 <HeartHandshake className="h-4 w-4" />
-The Matchly Coaching Team
+The Matchli Coaching Team
 </span>
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">
@@ -40,7 +40,7 @@ Meaningful Connections
 </h1>
 
 <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-purple-100">
-Meet the people behind Matchly Coaching. Our team is here to
+Meet the people behind Matchli Coaching. Our team is here to
 help you build confidence, strengthen relationships, and
 approach your dating journey with purpose.
 </p>
@@ -78,7 +78,7 @@ Your journey deserves more than guesswork.
 
 <p className="mt-6 leading-8 text-gray-600">
 Dating and relationships can bring exciting opportunities
-as well as difficult questions. Matchly Coaching is designed
+as well as difficult questions. Matchli Coaching is designed
 to give members a place to find guidance, explore personal
 growth, and work toward healthier connections.
 </p>
@@ -130,7 +130,7 @@ Get to Know Your Coaches
 </h2>
 
 <p className="mt-4 leading-7 text-gray-600">
-Each Matchly coach brings a different area of focus to help
+Each Matchli coach brings a different area of focus to help
 members find guidance that fits their personal journey.
 </p>
 </div>
@@ -156,14 +156,14 @@ className="object-cover object-top transition duration-500 group-hover:scale-105
 <div className="absolute left-5 top-5">
 <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-purple-800 shadow-sm">
 <CheckCircle2 className="h-4 w-4 text-purple-600" />
-Matchly Team
+Matchli Team
 </span>
 </div>
 </div>
 <div className="absolute left-5 top-5">
 <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-purple-800 shadow-sm">
 <CheckCircle2 className="h-4 w-4 text-purple-600" />
-Matchly Team
+MatcMatchlihly Team
 </span>
 </div>
 </div>
@@ -222,7 +222,7 @@ Ready to Take the Next Step?
 </h2>
 
 <p className="mx-auto mt-5 max-w-2xl leading-7 text-purple-100">
-Discover the benefits of Matchly Premium and explore coaching
+Discover the benefits of Matchli Premium and explore coaching
 designed to support your dating and relationship journey.
 </p>
 

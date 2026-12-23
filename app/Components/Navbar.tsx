@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState,Suspense } from "react";
-import type { FormEvent } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
+import type { SubmitEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
-
+import toast from "react-hot-toast";
 import { navMenuItems } from "./NavigationData";
 import type { NavMenuItem } from "../utils/Types";
 import {
@@ -83,21 +83,25 @@ const [mobileOpen, setMobileOpen] = useState(false);
 const [mobileSection, setMobileSection] = useState<string | null>(null);
 const [searchOpen, setSearchOpen] = useState(false);
 const [query, setQuery] = useState("");
-const [prevPathname, setPrevPathname] = useState(pathname);
 
 const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 const navRef = useRef<HTMLElement>(null);
 const searchInputRef = useRef<HTMLInputElement>(null);
+
 // app_metadata can only be changed server-side, so users can't grant this to themselves.
 const isPremium = user?.app_metadata?.is_premium === true;
+
 // Close menus when the route changes.
-if (pathname !== prevPathname) {
-setPrevPathname(pathname);
+useEffect(() => {
+const frame = requestAnimationFrame(() => {
 setOpenMenu(null);
 setMobileOpen(false);
 setMobileSection(null);
 setSearchOpen(false);
-}
+});
+
+return () => cancelAnimationFrame(frame);
+}, [pathname]);
 
 // Supabase authentication state.
 useEffect(() => {
@@ -175,19 +179,23 @@ clearTimeout(closeTimer.current);
 // Sign out.
 const handleSignOut = async () => {
 const supabase = getSupabaseBrowserClient();
+const { error } = await supabase?.auth.signOut() ?? {};
 
-await supabase?.auth.signOut();
+if (error) {
+toast.error("Couldn't sign out. Please try again.");
+return;
+}
 
 setUser(null);
 setOpenMenu(null);
 setMobileOpen(false);
+toast.success("Signed out");
 
 router.push("/");
 router.refresh();
 };
-
 // Search submission.
-const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+const handleSearch = (e: SubmitEvent<HTMLFormElement>) => {
 e.preventDefault();
 
 const q = query.trim();
@@ -269,11 +277,11 @@ relative z-10 mx-auto flex h-16 max-w-7xl
 items-center justify-between px-4 sm:px-6 lg:px-8
 "
 >
-{/* Matchly logo */}
-<Link href="/" aria-label="Matchly home" className="shrink-0">
+{/* Matchli logo */}
+<Link href="/" aria-label="Matchli home" className="shrink-0">
 <Image
 src="/images/matchly_pro.png"
-alt="Matchly"
+alt="Matchli"
 width={996}
 height={237}
 className="h-auto w-28 sm:w-32"
@@ -283,20 +291,21 @@ loading="eager"
 
 {/* Desktop menu */}
 <ul className="hidden items-center gap-1 md:flex">
+<li>
 <Link
 href={isPremium ? "/coaches" : "/subscribe/premium"}
 className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
 <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-Matchly Coaches
+Matchli Coaches
 </span>
-
 {!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
 </Link>
+</li>
+
 {items.map((item) => {
 const open = openMenu === item.id;
 const active = isActive(item);
-
 const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
 
 if (item.disabled || locked) {
@@ -351,7 +360,8 @@ open || active
 {item.label}
 {PREMIUM_MENUS.has(item.id) && !isPremium && (
 <PremiumBadge />
-)}<Chevron open={open} />
+)}
+<Chevron open={open} />
 </button>
 
 {open && (
@@ -367,7 +377,8 @@ rounded-2xl border border-white/20
 bg-linear-to-br from-blue-600 via-indigo-500 to-rose-500
 p-5 shadow-xl shadow-blue-500/15 ${item.panelWidth ?? "w-72"}`}
 >
-{(item.sections ?? []).map((section, index) => (<div
+{(item.sections ?? []).map((section, index) => (
+<div
 key={section.id}
 className={index > 0 ? "mt-5 border-t border-white/10 pt-5" : ""}
 >
@@ -375,18 +386,14 @@ className={index > 0 ? "mt-5 border-t border-white/10 pt-5" : ""}
 {section.label}
 </p>
 
-
-
 <ul className="space-y-0.5">
-
-
 {section.links.map((link) => {
 const current = pathname === link.href;
-const locked = link.premium === true && !isPremium;
+const linkLocked = link.premium === true && !isPremium;
 
 return (
 <li key={link.href}>
-{locked ? (
+{linkLocked ? (
 <span
 aria-disabled="true"
 title="Premium membership required"
@@ -412,8 +419,6 @@ current
 );
 })}
 </ul>
-
-
 </div>
 ))}
 </div>
@@ -536,7 +541,7 @@ onSubmit={handleSearch}
 className="mx-auto flex max-w-2xl items-center gap-2"
 >
 <label htmlFor="site-search-input" className="sr-only">
-Search Matchly
+Search Matchli
 </label>
 
 <input
@@ -581,21 +586,25 @@ border-t border-slate-200 bg-white md:hidden
 "
 >
 <ul className="px-4 py-2">
+<li className="border-b border-slate-100">
 <Link
 href={isPremium ? "/coaches" : "/subscribe/premium"}
+onClick={() => setMobileOpen(false)}
 className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
 <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-Matchly Coaches
+Matchli Coaches
 </span>
-
 {!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
 </Link>
+</li>
+
 {items.map((item) => {
 const expanded = mobileSection === item.id;
 const locked = PREMIUM_MENUS.has(item.id) && !isPremium;
 const rowClass =
 "flex w-full items-center justify-between py-3.5 text-left text-base font-medium";
+
 if (item.href && !item.disabled && !locked) {
 return (
 <li
@@ -612,6 +621,7 @@ className="flex items-center py-3.5 text-base font-medium text-slate-900"
 </li>
 );
 }
+
 return (
 <li key={item.id} className="border-b border-slate-100 last:border-0">
 {item.disabled || locked ? (
@@ -633,7 +643,8 @@ className={`${rowClass} text-slate-900`}
 {item.label}
 {PREMIUM_MENUS.has(item.id) && !isPremium && (
 <PremiumBadge />
-)}</span>
+)}
+</span>
 <Chevron open={expanded} />
 </button>
 
@@ -645,15 +656,14 @@ className={`${rowClass} text-slate-900`}
 {section.label}
 </p>
 
-
 <ul>
 {section.links.map((link) => {
-const locked = link.premium === true && !isPremium;
+const linkLocked = link.premium === true && !isPremium;
 const current = pathname === link.href;
 
 return (
 <li key={link.href}>
-{locked ? (
+{linkLocked ? (
 <span
 aria-disabled="true"
 title="Premium membership required"
@@ -680,7 +690,6 @@ current
 );
 })}
 </ul>
-
 </div>
 ))}
 </div>
@@ -778,7 +787,7 @@ return (
 <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
 <Image
 src="/images/matchly_pro.png"
-alt="Matchly"
+alt="Matchli"
 width={996}
 height={237}
 className="h-auto w-28 sm:w-32"

@@ -6,7 +6,7 @@
   import { Loader } from "lucide-react";
 
   export const metadata = {
-  title: "Start Your Matchly Journey - Sign Up or Log In",
+  title: "Start Your Matchli Journey - Sign Up or Log In",
   };
 
   export default function Subscribe() {

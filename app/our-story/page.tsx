@@ -39,7 +39,7 @@ about building something real.
 <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-28">
 <div>
 <span className="text-sm font-bold uppercase tracking-widest text-rose-500">
-Why Matchly Exists
+Why Matchli Exists
 </span>
 
 <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -54,7 +54,7 @@ overwhelming, and sometimes discouraging.
 </p>
 
 <p>
-Matchly was created around a simple idea: people deserve more
+Matchli was created around a simple idea: people deserve more
 than another dating platform. They deserve an experience that
 encourages genuine connection, personal growth, and
 intentional relationships.
@@ -99,7 +99,7 @@ A Better Journey Begins With Better Connections.
 <p className="mt-5 leading-8 text-slate-600">
 Meaningful relationships are built through understanding,
 communication, patience, and a willingness to grow together.
-These beliefs shape everything we want Matchly to represent.
+These beliefs shape everything we want Matchli to represent.
 </p>
 </div>
 
@@ -155,7 +155,7 @@ className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition
 <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-28">
 <div className="order-2 rounded-3xl bg-linear-to-br from-blue-600 via-indigo-600 to-rose-500 p-10 text-white shadow-xl lg:order-1">
 <p className="text-sm font-semibold uppercase tracking-widest text-blue-100">
-The Matchly Difference
+The Matchli Difference
 </p>
 
 <h2 className="mt-5 text-3xl font-bold">
@@ -170,7 +170,7 @@ members can approach relationships with greater confidence.
 
 <p className="mt-5 leading-8 text-blue-50">
 Whether you&apos;re beginning your dating journey or working toward
-a stronger relationship, Matchly is designed to support the
+a stronger relationship, Matchli is designed to support the
 steps along the way.
 </p>
 </div>
@@ -207,7 +207,7 @@ Your Journey Deserves Intention.
 
 <p className="mt-5 text-lg leading-8 text-white/90">
 Discover a more thoughtful approach to dating, connection,
-and relationships with Matchly.
+and relationships with Matchli.
 </p>
 
 <div className="mt-9 flex flex-wrap justify-center gap-4">

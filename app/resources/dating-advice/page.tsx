@@ -85,7 +85,7 @@ return (
 
 <div className="relative mx-auto max-w-6xl px-6 py-24 text-center sm:py-32">
 <span className="inline-flex rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700">
-THE MATCHLY RELATIONSHIP GUIDE
+THE Matchli RELATIONSHIP GUIDE
 </span>
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -140,7 +140,7 @@ steps to take next.
 </p>
 
 <p className="mt-5 text-lg leading-8 text-slate-600">
-At Matchly, we believe successful dating begins with
+At Matchli, we believe successful dating begins with
 understanding yourself and recognizing what a healthy
 relationship looks like. You deserve a connection built on
 respect, trust, shared intentions, and genuine affection.
@@ -325,7 +325,7 @@ Your First-Date Checklist
 </div>
 </section>
 
-{/* Matchly coaching */}
+{/* Matchli coaching */}
 <section className="px-6 py-24">
 <div className="mx-auto max-w-5xl rounded-3xl bg-linear-to-r from-blue-600 to-rose-500 px-8 py-14 text-center text-white shadow-xl sm:px-14">
 <span className="text-sm font-bold uppercase tracking-widest text-white/80">
@@ -338,7 +338,7 @@ You Don&apos;t Have to Figure Everything Out Alone.
 
 <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/90">
 Sometimes the best way to move forward is with guidance.
-Matchly is designed to help members navigate the dating
+Matchli is designed to help members navigate the dating
 process with personalized coaching, meaningful milestones,
 and support as they build a connection.
 </p>
@@ -348,7 +348,7 @@ and support as they build a connection.
 href="/subscribe/premium"
 className="rounded-full bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
 >
-Explore Matchly Coaching
+Explore Matchli Coaching
 </Link>
 
 <Link
@@ -376,7 +376,7 @@ connections the time they deserve.
 </p>
 
 <p className="mt-6 font-semibold text-transparent bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text">
-Your journey. Your growth. Your connection. Your Matchly.
+Your journey. Your growth. Your connection. Your Matchli.
 </p>
 </div>
 </section>

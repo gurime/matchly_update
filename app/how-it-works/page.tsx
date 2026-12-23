@@ -9,7 +9,7 @@ number: "01",
 icon: "👤",
 title: "Create Your Account",
 description:
-"Start by creating your free Matchly account. Build your profile, share your interests, and tell us what you're looking for in a meaningful connection.",
+"Start by creating your free Matchli account. Build your profile, share your interests, and tell us what you're looking for in a meaningful connection.",
 detail: "Your journey begins with getting to know yourself.",
 },
 {
@@ -33,7 +33,7 @@ number: "04",
 icon: "✦",
 title: "Get Personalized Guidance",
 description:
-"When you're ready for additional support, explore Matchly coaching. A coach can help you navigate dating decisions, identify your goals, and approach relationships with greater confidence.",
+"When you're ready for additional support, explore Matchli coaching. A coach can help you navigate dating decisions, identify your goals, and approach relationships with greater confidence.",
 detail: "Get guidance that supports your individual journey.",
 },
 {
@@ -68,7 +68,7 @@ return (
 
 <div className="relative mx-auto max-w-7xl px-6 py-24 text-center sm:py-32">
 <span className="inline-flex rounded-full border border-blue-100 bg-white/80 px-5 py-2 text-sm font-semibold text-blue-700">
-The Matchly Experience
+The Matchli Experience
 </span>
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
@@ -81,7 +81,7 @@ Find Meaningful Connection.
 <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-600">
 Whether you&apos;re beginning your dating journey, looking for
 meaningful connections, or working toward a stronger
-relationship, Matchly is designed to support you along the way.
+relationship, Matchli is designed to support you along the way.
 </p>
 
 <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -113,7 +113,7 @@ More Than Making a Match
 </h2>
 
 <p className="mt-6 text-lg leading-8 text-slate-600">
-Matchly brings together discovery, community, educational
+Matchli brings together discovery, community, educational
 resources, and personalized coaching to create a more
 intentional dating experience. You decide how you participate
 and what kind of support is right for you.
@@ -129,12 +129,12 @@ Six Steps
 </span>
 
 <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-How Your Matchly Journey Works
+How Your Matchli Journey Works
 </h2>
 
 <p className="mt-5 leading-8 text-slate-600">
 Every meaningful connection starts somewhere. Here&apos;s how
-Matchly can help you take the next step.
+Matchli can help you take the next step.
 </p>
 </div>
 
@@ -183,7 +183,7 @@ Start Free. Get More Guidance When You&apos;re Ready.
 </h2>
 
 <p className="mt-6 leading-8 text-slate-600">
-You can begin exploring Matchly through a free account.
+You can begin exploring Matchli through a free account.
 Discover community spaces, connect with members, and explore
 resources designed to help you approach dating thoughtfully.
 </p>
@@ -209,7 +209,7 @@ Your Journey Should Feel Supported.
 
 <p className="mt-5 leading-8 text-blue-50">
 Whether you&apo;re dating independently or receiving guidance
-from a Matchly coach, our goal is to help you approach
+from a Matchli coach, our goal is to help you approach
 relationships with clarity, confidence, and intention.
 </p>
 

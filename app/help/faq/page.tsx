@@ -11,19 +11,19 @@ const questions = [
 category: "Getting Started",
 items: [
 {
-question: "What is Matchly?",
+question: "What is Matchli?",
 answer:
-"Matchly is a dating and relationship platform designed to encourage meaningful connections through member discovery, communities, educational resources, and guided dating experiences.",
+"Matchli is a dating and relationship platform designed to encourage meaningful connections through member discovery, communities, educational resources, and guided dating experiences.",
 },
 {
-question: "How do I join Matchly?",
+question: "How do I join Matchli?",
 answer:
 "You can create an account through our registration process. Once registered, you can begin setting up your profile and exploring the features available to your membership.",
 },
 {
 question: "Do I need a paid membership to join?",
 answer:
-"No. Matchly is designed to offer a free account experience, with additional features and services available through paid membership.",
+"No. Matchli is designed to offer a free account experience, with additional features and services available through paid membership.",
 },
 ],
 },
@@ -43,7 +43,7 @@ answer:
 {
 question: "How can I meet other members?",
 answer:
-"Matchly is designed to help members discover people, participate in communities, and connect through shared interests.",
+"Matchli is designed to help members discover people, participate in communities, and connect through shared interests.",
 },
 ],
 },
@@ -53,7 +53,7 @@ items: [
 {
 question: "What is the difference between free and premium membership?",
 answer:
-"Free membership provides an introduction to the Matchly experience. Premium membership is intended to offer additional features and access to enhanced services, including coaching-related experiences.",
+"Free membership provides an introduction to the MMatchliatchly experience. Premium membership is intended to offer additional features and access to enhanced services, including coaching-related experiences.",
 },
 {
 question: "Can I change my membership?",
@@ -71,19 +71,19 @@ answer:
 category: "Dating Coaching",
 items: [
 {
-question: "What is Matchly coaching?",
+question: "What is Matchli coaching?",
 answer:
-"Matchly coaching is designed to provide personalized guidance for people navigating dating and relationships. Coaches may help members clarify goals, improve communication, and work toward meaningful relationship milestones.",
+"Matchli coaching is designed to provide personalized guidance for people navigating dating and relationships. Coaches may help members clarify goals, improve communication, and work toward meaningful relationship milestones.",
 },
 {
 question: "Can I choose my own coach?",
 answer:
-"Matchly is designed to help members explore available coaches and find guidance that fits their needs. Coach selection options will depend on the services available.",
+"Matchli is designed to help members explore available coaches and find guidance that fits their needs. Coach selection options will depend on the services available.",
 },
 {
 question: "Is coaching required?",
 answer:
-"No. Coaching is intended as an additional support option. Members can participate in the Matchly experience without necessarily using coaching services.",
+"No. Coaching is intended as an additional support option. Members can participate in the Matchli experience without necessarily using coaching services.",
 },
 ],
 },
@@ -98,7 +98,7 @@ answer:
 {
 question: "What should I do if someone makes me uncomfortable?",
 answer:
-"Discontinue communication if necessary. Use available blocking and reporting tools when they are implemented, and contact Matchly support when a support channel is available.",
+"Discontinue communication if necessary. Use available blocking and reporting tools when they are implemented, and contact Matchli support when a support channel is available.",
 },
 ],
 },
@@ -115,14 +115,14 @@ return (
 <section className="bg-linear-to-br from-blue-50 via-white to-rose-50 px-6 py-24 text-center">
 <div className="mx-auto max-w-3xl">
 <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-Matchly Support
+Matchli Support
 </span>
 <h1 className="mt-5 text-4xl font-bold text-slate-900 sm:text-5xl">
 Frequently Asked Questions
 </h1>
 <p className="mt-6 text-lg leading-8 text-slate-600">
 Find answers to common questions about your account,
-membership, connections, coaching, and the Matchly experience.
+membership, connections, coaching, and the Matchli experience.
 </p>
 </div>
 </section>
@@ -173,7 +173,7 @@ className="flex w-full items-center justify-between gap-4 p-6 text-left font-sem
 Didn&apos;t Find Your Answer?
 </h2>
 <p className="mt-4 text-slate-600">
-Visit our Help Center or learn more about staying safe on Matchly.
+Visit our Help Center or learn more about staying safe on Matchli.
 </p>
 <div className="mt-6 flex flex-wrap justify-center gap-4">
 <Link href="/help" className="font-semibold text-blue-700">

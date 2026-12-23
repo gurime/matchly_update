@@ -2,6 +2,6 @@ import React from 'react'
 
 export default function page() {
   return (
-    <div>Matchly dating members</div>
+    <div>Matchli dating members</div>
   )
 }

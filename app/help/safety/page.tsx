@@ -57,7 +57,7 @@ return (
 Your Safety Matters
 </span>
 <h1 className="mt-4 text-4xl font-bold text-slate-900 sm:text-5xl">
-Matchly Safety Center
+Matchli Safety Center
 </h1>
 <p className="mt-6 text-lg leading-8 text-slate-600">
 Your comfort and well-being matter. Learn how to protect
@@ -140,7 +140,7 @@ Read Community Guidelines
 
 <section className="px-6 py-16 text-center">
 <h2 className="text-2xl font-bold text-slate-900">
-Learn More About Using Matchly
+Learn More About Using Matchli
 </h2>
 <p className="mt-4 text-slate-600">
 Visit our Help Center for additional information and support.

@@ -85,7 +85,7 @@ Dating Should Be About More Than Finding a Match.
 </h2>
 
 <p className="mt-7 text-lg leading-9 text-slate-600">
-At Matchly, our mission is to help people approach dating with
+At Matchli, our mission is to help people approach dating with
 greater intention. We want to bring discovery, community,
 education, and personalized guidance together in one place.
 </p>
@@ -106,7 +106,7 @@ What Guides Us
 </span>
 
 <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-The Values Behind Matchly
+The Values Behind Matchli
 </h2>
 
 <p className="mt-5 leading-8 text-slate-600">
@@ -151,7 +151,7 @@ A Future Where Relationships Have Room to Grow.
 </h2>
 
 <p className="mt-6 leading-8 text-slate-600">
-We envision Matchly as more than a place to meet people.
+We envision Matchli as more than a place to meet people.
 We want it to become a supportive environment where dating
 and relationship development are treated as meaningful
 parts of life.
@@ -175,7 +175,7 @@ Every Connection Deserves Intention. Every Journey Deserves Support.
 </h3>
 
 <p className="mt-6 leading-8 text-blue-50">
-We want Matchly to encourage authenticity, personal growth,
+We want Matchli to encourage authenticity, personal growth,
 and healthier approaches to dating and relationships.
 That&apos;s the experience we&apos;re working to build.
 </p>

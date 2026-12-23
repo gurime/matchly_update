@@ -25,11 +25,11 @@ subtitle: "Find your connection.",
 price: "$0",
 period: "forever",
 description:
-"Explore Matchly, discover communities, and start making meaningful connections.",
+"Explore Matchli, discover communities, and start making meaningful connections.",
 icon: Heart,
 popular: false,
 features: [
-"Create and personalize your Matchly profile",
+"Create and personalize your Matchli profile",
 "Browse member profiles",
 "Send up to 10 Shoutouts per day",
 "Match and chat with mutual connections",
@@ -56,23 +56,23 @@ features: [
 "Advanced search and compatibility filters",
 "Create and manage your own communities",
 "Love Music: personalized music recommendations",
-"Personal Matchly dating coach and guidance",
+"Personal Matchli dating coach and guidance",
 "Exclusive dating workshops and virtual events",
 "Personalized dating journey with relationship milestones",
 "Private couples space to connect and grow together",
-"Matchly-sponsored dates and experiences at eligible milestones",
+"Matchli-sponsored dates and experiences at eligible milestones",
 "Ongoing relationship guidance as your connection grows",
 ],
 button: "Go Premium",
 href: "/subscribe/checkout?plan=premium",
 },
 {
-name: "Matchly Coach Partner",
+name: "Matchli Coach Partner",
 subtitle: "Guide connections. Inspire lasting relationships.",
 price: "$50",
 period: "Hour",
 description:
-"Join Matchly as a dating and relationship coach. Connect with members, provide personalized guidance, and help meaningful relationships grow.",
+"Join Matchli as a dating and relationship coach. Connect with members, provide personalized guidance, and help meaningful relationships grow.",
 icon: HeartHandshake,
 coachPartner: true,
 popular: false,
@@ -125,7 +125,7 @@ name: "One-on-One Coaching",
 icon: MessageCircle,
 price: "$25",
 description:
-"Get personalized dating advice and guidance from a Matchly coach in an individual session.",
+"Get personalized dating advice and guidance from a Matchli coach in an individual session.",
 slug:"coaching",
 
 },
@@ -157,9 +157,9 @@ slug: "relationship"
 
 const faqs = [
 {
-question: "Can I use Matchly for free?",
+question: "Can I use Matchli for free?",
 answer:
-"Yes. The Free plan lets you create an account and explore selected Matchly features without a membership fee.",
+"Yes. The Free plan lets you create an account and explore selected Matchli features without a membership fee.",
 },
 {
 question: "Can I upgrade later?",
@@ -167,24 +167,24 @@ answer:
 "Yes. You can start with Free and upgrade to Premium if you want additional features and guidance.",
 },
 {
-question: "What is a Matchly Coach Partner?",
+question: "What is a Matchli Coach Partner?",
 answer:
-"The Coach Partner opportunity is for professional dating and relationship coaches who want to join the Matchly coaching network and help members navigate their dating journeys.",
+"The Coach Partner opportunity is for professional dating and relationship coaches who want to join the Matchli coaching network and help members navigate their dating journeys.",
 },
 {
-question: "How can I become a Matchly Coach Partner?",
+question: "How can I become a Matchli Coach Partner?",
 answer:
-"Interested professionals can submit an application. Matchly can review their professional background, qualifications, and coaching experience before accepting them into the network.",
+"Interested professionals can submit an application. Matchli can review their professional background, qualifications, and coaching experience before accepting them into the network.",
 },
 {
 question: "Does Premium include unlimited private coaching sessions?",
 answer:
-"Premium provides access to the Matchly guided coaching experience. Individual private coaching sessions may be offered separately, depending on coach availability and services.",
+"Premium provides access to the Matchli guided coaching experience. Individual private coaching sessions may be offered separately, depending on coach availability and services.",
 },
 {
 question: "Can I purchase individual coaching services?",
 answer:
-"Yes. Matchly plans to offer individual services such as coaching sessions, dating profile reviews, and relationship guidance without requiring a monthly membership.",
+"Yes. Matchli plans to offer individual services such as coaching sessions, dating profile reviews, and relationship guidance without requiring a monthly membership.",
 },
 {
 question: "Can I cancel a paid membership?",
@@ -222,7 +222,7 @@ A journey toward connection.
 <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
 Whether you are just getting started, looking for personal
 guidance, or helping others find meaningful relationships,
-there is a place for you at Matchly.
+there is a place for you at Matchli.
 </p>
 
 <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -254,7 +254,7 @@ Membership options
 </p>
 
 <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
-Choose your Matchly experience
+Choose your Matchli experience
 </h2>
 
 <p className="mx-auto mt-4 max-w-2xl text-slate-600">
@@ -391,7 +391,7 @@ isCoach
 </div>
 
 <p className="mt-10 text-center text-sm text-slate-500">
-You can start with a free account and explore Matchly
+You can start with a free account and explore Matchli
 before deciding whether a paid plan is right for you.
 </p>
 </div>
@@ -412,7 +412,7 @@ Prefer to Pay as You Go?
 
 <p className="mt-4 text-lg leading-8 text-slate-600">
 You don&apos;t need a monthly membership to get help.
-Purchase individual Matchly services whenever you
+Purchase individual Matchli services whenever you
 need them, with no recurring subscription.
 </p>
 </div>
@@ -478,7 +478,7 @@ Sometimes the best next step is a little guidance.
 </h2>
 
 <p className="mt-5 leading-8 text-blue-50">
-Matchly coaching is designed to help members navigate
+Matchli coaching is designed to help members navigate
 dating with greater confidence, work toward relationship
 goals, and build healthy connections.
 </p>
@@ -547,7 +547,7 @@ Develop the confidence to move forward.
 <div className="mx-auto max-w-6xl">
 <div className="mb-12 text-center">
 <h2 className="text-3xl font-bold text-slate-900">
-What makes Matchly different?
+What makes Matchli different?
 </h2>
 
 <p className="mt-4 text-slate-600">
@@ -623,7 +623,7 @@ Your next chapter starts here.
 </h2>
 
 <p className="mx-auto mt-5 max-w-xl leading-8 text-slate-600">
-Join Matchly and take the first step toward more meaningful
+Join Matchli and take the first step toward more meaningful
 connections.
 </p>
 

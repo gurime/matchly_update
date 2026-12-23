@@ -19,7 +19,7 @@ Privacy Policy
 </h1>
 
 <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">
-Your privacy matters. This policy explains how Matchly collects,
+Your privacy matters. This policy explains how Matchli collects,
 uses, stores, and shares information when you use our website
 and services.
 </p>
@@ -35,12 +35,12 @@ Effective date: [Insert effective date]
 1. Who We Are
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly is a dating and relationship platform designed to
+Matchli is a dating and relationship platform designed to
 help people build meaningful connections through community,
 educational resources, and guided dating experiences.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
-For purposes of this policy, &quot;Matchly,&quot;
+For purposes of this policy, &quot;Matchli,&quot;
 &quot;we,&quot; &quot;our,&quot; and &quot;us&quot; refer
 to [Insert legal business name].
 </p>
@@ -51,7 +51,7 @@ to [Insert legal business name].
 2. Information We May Collect
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Depending on how you use Matchly, we may collect the
+Depending on how you use Matchli, we may collect the
 following categories of information:
 </p>
 
@@ -105,7 +105,7 @@ We may use information we collect to:
 <li>Process membership and subscription-related requests.</li>
 <li>Respond to questions and customer support requests.</li>
 <li>Maintain platform security and prevent misuse.</li>
-<li>Improve the performance and functionality of Matchly.</li>
+<li>Improve the performance and functionality of Matchli.</li>
 <li>Meet applicable legal obligations.</li>
 </ul>
 </section>
@@ -132,7 +132,7 @@ those services are available.
 </li>
 <li>
 <strong>With service providers:</strong> Companies that
-help operate Matchly, such as hosting, authentication,
+help operate Matchli, such as hosting, authentication,
 database, payment, and customer support providers.
 </li>
 <li>
@@ -155,7 +155,7 @@ assets, subject to applicable law.
 <p className="mt-4 leading-8 text-gray-600">
 We use reasonable administrative, technical, and
 organizational safeguards designed to protect personal
-information. Matchly may use third-party infrastructure
+information. Matchli may use third-party infrastructure
 providers, including Supabase, to support account
 authentication and data storage.
 </p>
@@ -202,7 +202,7 @@ your identity before completing certain requests.
 8. Third-Party Services and Links
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly may use third-party services or link to external
+Matchli may use third-party services or link to external
 websites. Those services have their own privacy policies
 and practices. We encourage you to review their policies
 before providing information to them.
@@ -214,10 +214,10 @@ before providing information to them.
 9. Children&apos;s Privacy
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly is intended for adults. We do not knowingly
+Matchli is intended for adults. We do not knowingly
 collect personal information from children. If you
 believe a child has provided personal information to
-Matchly, please contact us so we can review the situation
+Matchli, please contact us so we can review the situation
 and take appropriate action.
 </p>
 </section>
@@ -227,7 +227,7 @@ and take appropriate action.
 10. Changes to This Policy
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-We may update this Privacy Policy as Matchly evolves.
+We may update this Privacy Policy as Matchli evolves.
 When changes are made, we will update the effective date
 on this page. Where required, we will provide additional
 notice of material changes.
@@ -247,7 +247,7 @@ our Contact page.
 href="/help/contact"
 className="mt-4 inline-flex font-semibold text-blue-700 hover:text-rose-600"
 >
-Contact Matchly →
+Contact Matchli →
 </a>
 </section>
 </div>

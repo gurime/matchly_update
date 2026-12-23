@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { SubmitEvent, useState} from "react";
 import Link from "next/link";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
@@ -10,6 +10,7 @@ getSupabaseBrowserClient,
 hasSupabaseConfig,
 } from "../../utils/supabase/client";
 import { Loader } from "lucide-react";
+import toast from "react-hot-toast";
 
 const inquiryTypes = [
 "General Question",
@@ -47,7 +48,7 @@ setForm((current) => ({
 }));
 }
 
-async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 event.preventDefault();
 
 setSuccess("");
@@ -55,14 +56,14 @@ setError("");
 
 // Basic honeypot spam check.
 if (form.website.trim()) {
-setSuccess(
-"Your message has been submitted. Thank you for contacting Matchly."
+toast(
+"Your message has been submitted. Thank you for contacting Matchli."
 );
 return;
 }
 
 if (!hasSupabaseConfig()) {
-setError(
+toast(
 "The contact service is not configured yet. Please try again later."
 );
 return;
@@ -87,8 +88,8 @@ if (insertError) {
 throw insertError;
 }
 
-setSuccess(
-"Thank you for contacting Matchly! Your message has been received."
+toast(
+"Thank you for contacting Matchli! Your message has been received."
 );
 
 setForm({
@@ -102,7 +103,7 @@ website: "",
 } catch (err) {
 console.error("Contact form submission failed:", err);
 
-setError(
+toast(
 "We couldn't submit your message. Please check your information and try again."
 );
 } finally {
@@ -119,7 +120,7 @@ return (
 <section className="bg-linear-to-br from-blue-50 via-white to-rose-50 px-6 py-20 text-center sm:py-24">
 <div className="mx-auto max-w-3xl">
 <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-Matchly Support
+Matchli Support
 </span>
 
 <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -149,7 +150,7 @@ How Can We Help?
 
 <p className="mt-5 leading-8 text-slate-600">
 Whether you have a question about your account, membership,
-coaching, or the Matchly experience, use the form to tell us
+coaching, or the Matchli experience, use the form to tell us
 how we can assist.
 </p>
 
@@ -163,7 +164,7 @@ how we can assist.
 General Inquiries
 </h3>
 <p className="mt-1 text-sm leading-6 text-slate-600">
-Questions about Matchly, your account, or our services.
+Questions about Matchli, your account, or our services.
 </p>
 </div>
 </div>

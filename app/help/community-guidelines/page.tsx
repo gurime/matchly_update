@@ -38,7 +38,7 @@ description:
 number: "06",
 title: "No Scams or Financial Exploitation",
 description:
-"Do not solicit money, promote fraudulent schemes, manipulate members for financial gain, or use Matchly to deceive or exploit others.",
+"Do not solicit money, promote fraudulent schemes, manipulate members for financial gain, or use Matchli to deceive or exploit others.",
 },
 {
 number: "07",
@@ -66,10 +66,10 @@ return (
 Our Community Standards
 </span>
 <h1 className="mt-5 text-4xl font-bold text-slate-900 sm:text-5xl">
-Matchly Community Guidelines
+Matchli Community Guidelines
 </h1>
 <p className="mt-6 text-lg leading-8 text-slate-600">
-Matchly is intended to be a welcoming environment for
+Matchli is intended to be a welcoming environment for
 meaningful connections. These guidelines explain the
 behavior we expect from everyone who participates.
 </p>
@@ -118,7 +118,7 @@ What Happens When Guidelines Are Violated?
 </h2>
 
 <p className="mt-6 leading-8 text-slate-600">
-Conduct that violates Matchly&apos;s community standards may
+Conduct that violates Matchli&apos;s community standards may
 result in action under our platform policies. Depending
 on the nature and seriousness of the behavior, potential
 responses may include a warning, content removal,

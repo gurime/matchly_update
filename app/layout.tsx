@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
 variable: "--font-geist-sans",
@@ -13,14 +14,14 @@ subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-metadataBase: new URL("https://matchly.com"), // Update with your live domain
+metadataBase: new URL("https://Matchli.com"), // Update with your live domain
 
 title: {
-default: "Matchly | Find The Right One",
-template: "%s | Matchly", // Subpages become e.g. "How It Works | Matchly"
+default: "Matchli | Find The Right One",
+template: "%s | Matchli", // Subpages become e.g. "How It Works | Matchli"
 },
 description:
-"Tired of endless swiping? Matchly connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
+"Tired of endless swiping? Matchli connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
 keywords: [
 "dating app",
 "dating coach",
@@ -28,32 +29,32 @@ keywords: [
 "find love",
 "serious relationships",
 "guided dating",
-"matchly",
+"Matchli",
 ],
 
 openGraph: {
 type: "website",
 locale: "en_US",
 url: "/",
-siteName: "Matchly",
-title: "Matchly | Find The Right One",
+siteName: "Matchli",
+title: "Matchli | Find The Right One",
 description:
-"Tired of endless swiping? Matchly connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
+"Tired of endless swiping? Matchli connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
 images: [
 {
 url: "/og-image.png", // 1200x630px image placed in your /public folder
 width: 1200,
 height: 630,
-alt: "Matchly - Find The Right One with Dedicated Dating Coaches",
+alt: "Matchli - Find The Right One with Dedicated Dating Coaches",
 },
 ],
 },
 
 twitter: {
 card: "summary_large_image",
-title: "Matchly | Find The Right One",
+title: "Matchli | Find The Right One",
 description:
-"Tired of endless swiping? Matchly connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
+"Tired of endless swiping? MatcMatchlihly connects you with dedicated dating coaches who guide you to the right match—no algorithms, just real support.",
 images: ["/og-image.png"],
 },
 };
@@ -64,7 +65,7 @@ return (
 lang="en"
 className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
 >
-<body className="min-h-full flex flex-col">{children}</body>
+<body className="min-h-full flex flex-col">{children}<Toaster position="top-center" /></body>
 </html>
 );
 }

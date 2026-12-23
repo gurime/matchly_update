@@ -1,12 +1,13 @@
-
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import type { SubmitEvent } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
 getSupabaseBrowserClient,
 hasSupabaseConfig,
 } from "../utils/supabase/client";
+import toast from "react-hot-toast";
 
 type Mode = "signup" | "login";
 
@@ -21,8 +22,14 @@ initialMode = "signup",
 initialMode?: Mode;
 }) {
 const router = useRouter();
+const pathname = usePathname();
+const searchParams = useSearchParams();
+const accountRef = useRef<HTMLDivElement>(null);
 
-const [mode, setMode] = useState<Mode>(initialMode);
+const paramMode = searchParams.get("mode");
+const mode: Mode =
+paramMode === "signup" || paramMode === "login" ? paramMode : initialMode;
+
 const [firstName, setFirstName] = useState("");
 const [lastName, setLastName] = useState("");
 const [email, setEmail] = useState("");
@@ -32,9 +39,18 @@ const [error, setError] = useState<string | null>(null);
 const [notice, setNotice] = useState<string | null>(null);
 
 const switchMode = (next: Mode) => {
-setMode(next);
 setError(null);
 setNotice(null);
+
+const params = new URLSearchParams(searchParams.toString());
+params.set("mode", next);
+router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+};
+
+const focusAccount = (next: Mode) => {
+switchMode(next);
+accountRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+accountRef.current?.querySelector("input")?.focus({ preventScroll: true });
 };
 
 const getClient = () => {
@@ -48,7 +64,7 @@ if (!configured) return null;
 return getSupabaseBrowserClient() ?? null;
 };
 
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
 e.preventDefault();
 
 setError(null);
@@ -57,9 +73,9 @@ setNotice(null);
 const supabase = getClient();
 
 if (!supabase) {
-setError(
-"Sign in isn't available right now. Please try again later."
-);
+const msg = "Sign in isn't available right now. Please try again later.";
+setError(msg);
+toast.error(msg);
 return;
 }
 
@@ -81,7 +97,9 @@ emailRedirectTo: `${window.location.origin}${AFTER_AUTH_PATH}`,
 
 if (error) {
 setError(error.message);
+toast.error(error.message);
 } else if (data.session) {
+toast.success("Your account is ready.");
 router.push(AFTER_AUTH_PATH);
 router.refresh();
 } else {
@@ -97,13 +115,15 @@ password,
 
 if (error) {
 setError(error.message);
+toast.error(error.message);
 } else {
+toast.success("Welcome back.");
 router.push(AFTER_AUTH_PATH);
 router.refresh();
 }
 }
 } catch {
-setError("Something went wrong. Please try again.");
+toast.error("Something went wrong. Please try again.");
 } finally {
 setLoading(false);
 }
@@ -117,7 +137,7 @@ active
 }`;
 
 const freeFeatures = [
-"Create and personalize your Matchly profile",
+"Create and personalize your Matchli profile",
 "Browse member profiles",
 "Send up to 10 Shoutouts per day",
 "Match and chat with mutual connections",
@@ -133,41 +153,40 @@ const premiumFeatures = [
 "Advanced search and compatibility filters",
 "Create and manage your own communities",
 "Love Music: personalized music recommendations",
-"Personal Matchly dating coach and guidance",
+"Personal Matchli dating coach and guidance",
 "Exclusive dating workshops and virtual events",
 "Personalized dating journey with relationship milestones",
 "Private couples space to connect and grow together",
-"Matchly-sponsored dates and experiences at eligible milestones",
+"Matchli-sponsored dates and experiences at eligible milestones",
 "Ongoing relationship guidance as your connection grows",
 ];
 
 return (
 <div className="w-full space-y-6">
-
+{mode === "signup" && (
+<>
 {/* Membership introduction */}
 <div className="text-center">
 <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold tracking-wide text-blue-700">
 YOUR DATING JOURNEY STARTS HERE
 </span>
 
-<p className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent text-3xl font-bold tracking-tight sm:text-4xl">
-Find connection. 
-<span className="text-slate-300 px-4">|</span>
-
-<span className=" bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+<p className="mt-3 bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+Find connection.
+<span className="px-4 text-slate-300">|</span>
+<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
 Grow together.
 </span>
 </p>
 
 <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
 Whether you&lsquo;re exploring new connections or looking for
-guidance along the way, Matchly gives you a place to begin.
+guidance along the way, Matchli gives you a place to begin.
 </p>
 </div>
 
 {/* Membership cards */}
 <div className="grid gap-5 lg:grid-cols-2">
-
 {/* Free membership */}
 <section className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 <div>
@@ -182,16 +201,14 @@ Get started
 </div>
 
 <p className="mt-2 text-sm text-slate-600">
-Start exploring Matchly and meet people at your own pace.
+Start exploring Matchli and meet people at your own pace.
 </p>
 
 <div className="mt-5">
 <span className="text-4xl font-bold tracking-tight text-slate-900">
 $0
 </span>
-<span className="ml-1 text-sm text-slate-500">
-/ forever
-</span>
+<span className="ml-1 text-sm text-slate-500">/ forever</span>
 </div>
 </div>
 
@@ -222,16 +239,14 @@ strokeLinejoin="round"
 </svg>
 </span>
 
-<span className="text-sm text-slate-600">
-{feature}
-</span>
+<span className="text-sm text-slate-600">{feature}</span>
 </li>
 ))}
 </ul>
 
 <button
 type="button"
-onClick={() => switchMode("signup")}
+onClick={() => focusAccount("signup")}
 className="
 mt-7 w-full rounded-xl border border-slate-300
 bg-white px-5 py-3 text-sm font-semibold text-slate-800
@@ -246,7 +261,6 @@ Create Free Account
 
 {/* Premium membership */}
 <section className="relative flex flex-col overflow-hidden rounded-2xl border border-blue-300 bg-white p-6 shadow-lg shadow-blue-900/10">
-
 {/* Decorative background */}
 <div className="pointer-events-none absolute right-0 top-0 h-36 w-36 rounded-full bg-rose-200/40 blur-3xl" />
 <div className="pointer-events-none absolute bottom-0 left-0 h-36 w-36 rounded-full bg-blue-200/40 blur-3xl" />
@@ -254,7 +268,7 @@ Create Free Account
 <div className="relative">
 <div className="flex items-center justify-between gap-2">
 <h2 className="text-lg font-bold text-slate-900">
-Matchly Premium
+Matchli Premium
 </h2>
 
 <span className="rounded-full bg-linear-to-r from-blue-600 to-rose-500 px-3 py-1 text-xs font-semibold text-white">
@@ -263,8 +277,8 @@ Premium
 </div>
 
 <p className="mt-2 text-sm text-slate-600">
-More than dating. Get personalized guidance throughout
-your journey.
+More than dating. Get personalized guidance throughout your
+journey.
 </p>
 
 <div className="mt-5">
@@ -304,9 +318,7 @@ strokeLinejoin="round"
 </svg>
 </span>
 
-<span className="text-sm text-slate-700">
-{feature}
-</span>
+<span className="text-sm text-slate-700">{feature}</span>
 </li>
 ))}
 </ul>
@@ -334,10 +346,13 @@ Upgrade when you&apos;re ready.
 </p>
 </section>
 </div>
+</>
+)}
 
 {/* Authentication form */}
 <div
 id="account"
+ref={accountRef}
 className="mx-auto w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8"
 >
 <div
@@ -379,19 +394,18 @@ className="space-y-4"
 >
 <div>
 <h2 className="text-xl font-semibold text-slate-900">
-{mode === "signup"
-? "Create your free account"
-: "Welcome back"}
+{mode === "signup" ? "Create your free account" : "Welcome back"}
 </h2>
 
 <p className="mt-1 text-sm text-slate-600">
 {mode === "signup"
-? "Join Matchly and start exploring."
+? "Includes Free Membership ($0/forever) — upgrade anytime."
 : "Log in to pick up where you left off."}
 </p>
 </div>
 
 {mode === "signup" && (
+<div className="space-y-3">
 <div>
 <label
 htmlFor="first-name"
@@ -409,23 +423,26 @@ value={firstName}
 onChange={(e) => setFirstName(e.target.value)}
 className={inputClass}
 />
+</div>
 
-
+<div>
 <label
-htmlFor="first-name"
+htmlFor="last-name"
 className="mb-1.5 block text-sm font-medium text-slate-700"
 >
 Last Name
 </label>
+
 <input
 id="last-name"
 type="text"
 required
-autoComplete="given-name"
+autoComplete="family-name"
 value={lastName}
 onChange={(e) => setLastName(e.target.value)}
 className={inputClass}
 />
+</div>
 </div>
 )}
 
@@ -517,7 +534,7 @@ disabled:cursor-not-allowed disabled:opacity-60
 <p className="text-center text-sm text-slate-600">
 {mode === "signup"
 ? "Already have an account? "
-: "New to Matchly? "}
+: "New to Matchli? "}
 
 <button
 type="button"

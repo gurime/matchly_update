@@ -19,7 +19,7 @@ Cookie Policy
 </h1>
 
 <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">
-Learn how Matchly may use cookies and similar technologies
+Learn how Matchli may use cookies and similar technologies
 to support your experience, maintain security, and improve
 our services.
 </p>
@@ -49,11 +49,11 @@ or access information on your device.
 
 <section>
 <h2 className="text-2xl font-bold text-gray-900">
-2. How Matchly May Use Cookies
+2. How Matchli May Use Cookies
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
 Depending on the features enabled on our website,
-Matchly may use cookies and similar technologies
+Matchli may use cookies and similar technologies
 for the following purposes:
 </p>
 </section>
@@ -90,7 +90,7 @@ Analytics and Performance
 </h3>
 <p className="mt-3 leading-8 text-gray-600">
 If enabled, analytics technologies may help us
-understand how visitors use Matchly, identify
+understand how visitors use Matchli, identify
 technical issues, and improve website performance.
 </p>
 </section>
@@ -100,7 +100,7 @@ technical issues, and improve website performance.
 Advertising and Marketing
 </h3>
 <p className="mt-3 leading-8 text-gray-600">
-If Matchly introduces advertising or marketing
+If Matchli introduces advertising or marketing
 technologies, they may be used to measure campaigns
 or provide relevant promotional content, subject
 to applicable consent requirements.
@@ -113,7 +113,7 @@ to applicable consent requirements.
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
 Some technologies may be provided by third parties
-that help us operate Matchly. For example, our
+that help us operate Matchli. For example, our
 authentication, hosting, database, or payment
 providers may use technologies necessary to
 deliver their services.
@@ -138,12 +138,12 @@ privacy or security settings.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
 Blocking certain cookies may affect how parts of
-Matchly work. For example, some account or session
+Matchli work. For example, some account or session
 features may not function correctly without
 essential technologies.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
-Where required by law, Matchly will provide
+Where required by law, Matchli will provide
 appropriate choices for non-essential cookies
 and similar technologies.
 </p>
@@ -180,13 +180,13 @@ effective date.
 </h2>
 <p className="mt-3 leading-8 text-gray-600">
 If you have questions about our use of cookies
-or similar technologies, please contact Matchly.
+or similar technologies, please contact Matchli.
 </p>
 <a
 href="/help/contact"
 className="mt-4 inline-flex font-semibold text-purple-700 hover:text-rose-600"
 >
-Contact Matchly →
+Contact Matchli →
 </a>
 </section>
 </div>

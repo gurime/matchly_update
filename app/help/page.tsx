@@ -7,7 +7,7 @@ const helpSections = [
 {
 icon: "🚀",
 title: "Getting Started",
-description: "Learn how to join Matchly, create your profile, and begin connecting.",
+description: "Learn how to join Matchli, create your profile, and begin connecting.",
 href: "/help/faq",
 link: "Getting started questions",
 },
@@ -42,7 +42,7 @@ link: "Visit Safety Center",
 {
 icon: "🤝",
 title: "Community Guidelines",
-description: "Understand the expectations for respectful participation on Matchly.",
+description: "Understand the expectations for respectful participation on Matchli.",
 href: "/help/community-guidelines",
 link: "Read our guidelines",
 },
@@ -57,7 +57,7 @@ return (
 <section className="bg-linear-to-br from-blue-50 via-white to-rose-50 px-6 py-24 text-center sm:py-28">
 <div className="mx-auto max-w-3xl">
 <span className="rounded-full border border-blue-100 bg-white px-5 py-2 text-sm font-semibold text-blue-700">
-Matchly Support
+Matchli Support
 </span>
 
 <h1 className="mt-7 text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
@@ -91,7 +91,7 @@ Support Resources
 Find the Help You Need
 </h2>
 <p className="mt-5 leading-8 text-slate-600">
-Explore our support resources to learn more about using Matchly
+Explore our support resources to learn more about using Matchli
 and making the most of your experience.
 </p>
 </div>
@@ -132,7 +132,7 @@ Still Looking for Answers?
 </h2>
 <p className="mt-5 leading-8 text-slate-600">
 Visit our FAQ page for answers to common questions about
-Matchly, membership, coaching, and more.
+Matchli, membership, coaching, and more.
 </p>
 <Link
 href="/help/faq"

@@ -51,7 +51,7 @@ description:
 icon: BookOpen,
 title: "Share Your Knowledge",
 description:
-"Contribute articles, educational resources, and practical advice to the Matchly community.",
+"Contribute articles, educational resources, and practical advice to the Matchli community.",
 },
 {
 icon: ChartNoAxesCombined,
@@ -72,13 +72,13 @@ description:
 number: "02",
 title: "Application Review",
 description:
-"Your information can be reviewed to determine whether your experience and approach align with Matchly.",
+"Your information can be reviewed to determine whether your experience and approach align with Matchli.",
 },
 {
 number: "03",
 title: "Create Your Coach Profile",
 description:
-"Approved partners can build a professional profile and introduce their services to Matchly members.",
+"Approved partners can build a professional profile and introduce their services to MatMatchlichly members.",
 },
 {
 number: "04",
@@ -118,7 +118,7 @@ return (
 <div>
 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-semibold text-purple-700">
 <HeartHandshake size={17} />
-Matchly Coach Partnership
+Matchli Coach Partnership
 </div>
 
 <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
@@ -130,7 +130,7 @@ Meaningful Connections.
 
 <p className="mt-6 max-w-xl text-lg leading-8 text-gray-600">
 Bring your experience, knowledge, and passion for helping
-others to Matchly. Partner with us to guide people through
+others to Matchli. Partner with us to guide people through
 dating, personal growth, and the journey toward healthier
 relationships.
 </p>
@@ -173,7 +173,7 @@ Member connections
 <div className="flex items-center justify-between">
 <div>
 <p className="text-sm font-medium text-gray-500">
-Matchly Coach Workspace
+Matchli Coach Workspace
 </p>
 <h2 className="mt-1 text-2xl font-bold text-gray-900">
 Your Coaching Journey
@@ -271,7 +271,7 @@ More Than a Directory
 Become Part of a More Guided Dating Experience
 </h2>
 <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-Matchly is built around the idea that meaningful relationships
+Matchli is built around the idea that meaningful relationships
 deserve more than chance. We want to give members access to
 guidance, encouragement, and tools that help them approach
 dating with greater confidence and intention.
@@ -416,7 +416,7 @@ How the Partnership Works
 </h2>
 <p className="mt-4 leading-7 text-gray-600">
 A straightforward path from introducing yourself to guiding
-Matchly members.
+Matchli members.
 </p>
 </div>
 
@@ -500,7 +500,7 @@ Apply to Become a Coach Partner
 </h2>
 <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
 Introduce yourself and tell us how you would like to contribute
-to the Matchly experience.
+to the Matchli experience.
 </p>
 </div>
 
@@ -516,7 +516,7 @@ Application Complete
 <p className="mx-auto mt-3 max-w-lg leading-7 text-gray-600">
 The form interaction is working, but this demo does not
 send or save your information. Application submissions
-will be connected when Matchly&apos;s application system is
+will be connected when Matchli&apos;s application system is
 ready.
 </p>
 <button
@@ -687,7 +687,7 @@ name="about"
 required
 minLength={20}
 rows={5}
-placeholder="Describe your coaching approach, the people you work with, and why you are interested in partnering with Matchly."
+placeholder="Describe your coaching approach, the people you work with, and why you are interested in partnering with Matchli."
 className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
 />
 </div>
@@ -713,7 +713,7 @@ Submit Application
 </button>
 
 <p className="text-center text-xs leading-5 text-gray-900">
-Thanks for your interest in Matchly!
+Thanks for your interest in Matchli!
 </p>
 </form>
 )}
@@ -736,7 +736,7 @@ relationships can grow with the right guidance and support.
 href="#apply"
 className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-semibold text-purple-700 transition hover:bg-purple-50"
 >
-Apply to Partner With Matchly
+Apply to Partner With Matchli
 <ArrowRight size={18} />
 </a>
 </div>

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // Image metadata
-export const alt = "Matchly - Find The Right One with Dedicated Dating Coaches";
+export const alt = "Matchli - Find The Right One with Dedicated Dating Coaches";
 export const size = {
 width: 1200,
 height: 630,
@@ -53,7 +53,7 @@ letterSpacing: "-0.03em",
 marginBottom: "18px",
 }}
 >
-Matchly
+Matchli
 </div>
 
 {/* Headline */}

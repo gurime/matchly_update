@@ -31,11 +31,11 @@ icon: '∞',
 {
 number: '03',
 category: 'PERSONALIZED GUIDANCE',
-title: 'Matchly Coaching',
+title: 'Matchli Coaching',
 description:
 'Explore how personalized coaching can help you navigate your dating journey, understand your relationship goals, and develop meaningful connections with guidance along the way.',
 href: '/subscribe',
-linkText: 'Discover Matchly Coaching',
+linkText: 'Discover Matchli Coaching',
 gradient: 'from-violet-500 to-rose-500',
 background: 'bg-violet-50',
 icon: '✧',
@@ -55,7 +55,7 @@ return (
 
 <div className="relative mx-auto max-w-6xl px-6 py-24 text-center sm:py-32">
 <span className="inline-flex rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700">
-THE MATCHLY RESOURCE CENTER
+THE Matchli RESOURCE CENTER
 </span>
 
 <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -67,7 +67,7 @@ Guidance for Stronger Relationships.
 
 <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-600">
 Every meaningful connection begins with understanding.
-Explore Matchly&apso;s collection of dating advice,
+Explore Matchli&apso;s collection of dating advice,
 relationship guidance, and personalized coaching
 resources designed to help you build healthier,
 more fulfilling connections.
@@ -102,7 +102,7 @@ make more intentional decisions.
 </p>
 
 <p className="mx-auto mt-5 max-w-3xl leading-8 text-slate-600">
-Matchly brings helpful guidance and relationship
+Matchli brings helpful guidance and relationship
 education together in one place, giving you resources
 to support every stage of your journey.
 </p>
@@ -116,7 +116,7 @@ className="bg-slate-50 px-6 py-20"
 <div className="mx-auto max-w-6xl">
 <div className="mx-auto mb-14 max-w-2xl text-center">
 <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-Explore Matchly
+Explore Matchli
 </span>
 
 <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
@@ -179,7 +179,7 @@ Your Next Chapter Can Start With One Meaningful Step.
 
 <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/90">
 Whether you are beginning your dating journey or
-building toward a lasting relationship, Matchly
+building toward a lasting relationship, Matchli
 is here to help you approach connection with
 greater confidence, understanding, and purpose.
 </p>

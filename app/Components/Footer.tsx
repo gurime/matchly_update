@@ -5,10 +5,11 @@ import Link from 'next/link';
 
 const footerSections = [
 {
-title: ' Matchly',
+title: ' Matchli',
 links: [
 { label: 'Our Story', href: '/our-story' },
-{ label: 'How Matchly Works', href: '/how-it-works' },
+{ label: 'Matchli Coaches', href: '/matchly-coaches' },
+{ label: 'How Matchli Works', href: '/how-it-works' },
 { label: 'Our Mission', href: '/mission' },
 ],
 },
@@ -61,7 +62,7 @@ lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:items-start lg:gap-8
 <div className="sm:col-span-2 lg:col-span-1">
 <Link
 href="/"
-aria-label="Matchly home"
+aria-label="Matchli home"
 className="inline-block transition-opacity hover:opacity-90"
 >
 <Image
@@ -79,7 +80,7 @@ Intentional dating, built around real compatibility.
 </h2>
 
 <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-slate-600">
-Skip the endless swiping. Matchly pairs thoughtful prompts with
+Skip the endless swiping. Matchli pairs thoughtful prompts with
 guided insights to help you meet people who share your values and
 relationship goals.
 </p>
@@ -147,7 +148,7 @@ sm:flex-row sm:items-center sm:justify-between sm:text-left
 "
 >
 <p className="text-sm text-slate-600">
-&copy; 2026 Matchly. All rights reserved.
+&copy; 2026 Matchli. All rights reserved.
 </p>
 
 <p className="text-sm font-medium text-slate-700">

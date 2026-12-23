@@ -20,7 +20,7 @@ Terms of Service
 
 <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">
 These terms explain the responsibilities and expectations
-for using Matchly and its dating, community, and coaching
+for using Matchli and its dating, community, and coaching
 services.
 </p>
 
@@ -36,12 +36,12 @@ Effective date: [Insert effective date]
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
 These Terms of Service govern your access to and use of
-Matchly, including our website, accounts, communities,
+Matchli, including our website, accounts, communities,
 dating features, educational resources, and coaching
 services.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
-By accessing or using Matchly, you agree to these terms
+By accessing or using Matchli, you agree to these terms
 and our Privacy Policy. If you do not agree, do not use
 the service.
 </p>
@@ -52,7 +52,7 @@ the service.
 2. Eligibility and Accounts
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly is intended for adults who are legally able to
+Matchli is intended for adults who are legally able to
 enter into a binding agreement. You must provide
 accurate information when creating an account and keep
 your account information reasonably current.
@@ -70,7 +70,7 @@ unauthorized access.
 3. Acceptable Use
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-You agree to use Matchly respectfully and lawfully. You
+You agree to use Matchli respectfully and lawfully. You
 may not:
 </p>
 <ul className="mt-4 list-disc space-y-3 pl-6 leading-8 text-gray-600">
@@ -78,7 +78,7 @@ may not:
 <li>Impersonate another person or misrepresent your identity.</li>
 <li>Post fraudulent, deceptive, or intentionally misleading content.</li>
 <li>Share another person&apos;s private information without permission.</li>
-<li>Use Matchly to scam, solicit money, or exploit other members.</li>
+<li>Use Matchli to scam, solicit money, or exploit other members.</li>
 <li>Send unwanted sexual content or disregard consent and boundaries.</li>
 <li>Distribute malware or attempt to interfere with platform security.</li>
 <li>Use automated methods to scrape or collect member information without authorization.</li>
@@ -102,13 +102,13 @@ Read Community Guidelines →
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
 You are responsible for the information, photos, messages,
-and other material you submit to Matchly (&quot;User
+and other material you submit to Matchli (&quot;User
 Content&quot;). You must have the rights and permissions
 needed to share that content.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
 You retain ownership of your User Content. By submitting
-it, you give Matchly permission to host, store, display,
+it, you give Matchli permission to host, store, display,
 and use it as reasonably necessary to operate, provide,
 and improve the services and features you choose to use.
 This permission is subject to our Privacy Policy and
@@ -126,7 +126,7 @@ Community Guidelines, or applicable law.
 5. Dating and Community Features
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly provides tools intended to help people connect.
+Matchli provides tools intended to help people connect.
 We do not guarantee that you will meet a particular
 person, find a compatible partner, establish a
 relationship, or achieve a particular dating outcome.
@@ -151,7 +151,7 @@ Visit the Safety Center →
 6. Coaching Services
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly may offer dating guidance, coaching sessions,
+Matchli may offer dating guidance, coaching sessions,
 educational resources, and guided relationship
 experiences. Coaching is intended for general
 educational and personal-development purposes.
@@ -174,7 +174,7 @@ or service will be provided when that service is offered.
 7. Free and Paid Memberships
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly may offer free accounts and paid membership
+Matchli may offer free accounts and paid membership
 options with additional features or services.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
@@ -196,9 +196,9 @@ subject to applicable law.
 8. Intellectual Property
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-Matchly and its original branding, design, software,
+Matchli and its original branding, design, software,
 text, graphics, and other platform materials are owned
-by or licensed to Matchly and are protected by
+by or licensed to Matchli and are protected by
 applicable intellectual property laws.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
@@ -214,12 +214,12 @@ written permission, except where permitted by law.
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
 We may restrict, suspend, or terminate access to
-Matchly when reasonably necessary to address violations
+Matchli when reasonably necessary to address violations
 of these terms, protect members, investigate suspected
 misuse, or comply with legal obligations.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
-You may stop using Matchly and request account deletion
+You may stop using Matchli and request account deletion
 through the available account settings or by contacting
 us. Some information may be retained when required or
 permitted by law, as described in our Privacy Policy.
@@ -231,14 +231,14 @@ permitted by law, as described in our Privacy Policy.
 10. Disclaimers and Limitation of Liability
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-To the extent permitted by law, Matchly is provided
+To the extent permitted by law, Matchli is provided
 on an &quot;as is&quot; and &quot;as available&quot;
 basis. We do not guarantee uninterrupted availability,
 error-free operation, or any particular dating or
 relationship result.
 </p>
 <p className="mt-3 leading-8 text-gray-600">
-To the extent permitted by applicable law, Matchly
+To the extent permitted by applicable law, Matchli
 disclaims liability for indirect, incidental, special,
 consequential, or punitive damages arising from your
 use of the service. Nothing in these terms excludes
@@ -251,10 +251,10 @@ liability that cannot legally be excluded.
 11. Changes to These Terms
 </h2>
 <p className="mt-4 leading-8 text-gray-600">
-We may update these terms as Matchly develops. If we
+We may update these terms as Matchli develops. If we
 make material changes, we will update the effective
 date and provide additional notice where required.
-Your continued use of Matchly after changes take effect
+Your continued use of Matchli after changes take effect
 is subject to the updated terms.
 </p>
 </section>
@@ -271,7 +271,7 @@ please contact our support team.
 href="/help/contact"
 className="mt-4 inline-flex font-semibold text-rose-700 hover:text-blue-700"
 >
-Contact Matchly →
+Contact Matchli →
 </a>
 </section>
 </div>

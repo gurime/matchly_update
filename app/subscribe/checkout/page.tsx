@@ -1,12 +1,14 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import type { FormEvent, InputHTMLAttributes } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import type { InputHTMLAttributes, SubmitEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, CreditCard, LockKeyhole } from "lucide-react";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
+import { coaches } from "@/app/utils/coaches";
+import toast from "react-hot-toast";
 
 type Product = {
 name: string;
@@ -16,21 +18,82 @@ description: string;
 };
 
 const products = {
-free: { name: "Free Membership", price: 0, billing: "forever", description: "Start meeting people and exploring Matchly." },
-premium: { name: "Premium Membership", price: 19.99, billing: "per month", description: "Personalized guidance throughout your dating journey." },
-coach: { name: "Matchly Coach Partner", price: 50, billing: "per hour", description: "Join the Matchly coaching network." },
-coaching: { name: "One-on-One Coaching", price: 25, billing: "one-time", description: "An individual session with a Matchly coach." },
-"profile-review": { name: "Dating Profile Review", price: 15, billing: "one-time", description: "Feedback on your bio, photos and profile." },
-assessment: { name: "Dating Assessment", price: 10, billing: "one-time", description: "Explore your goals and get next steps." },
-relationship: { name: "Relationship Session", price: 25, billing: "one-time", description: "Coaching on communication and relationship goals." },
+free: {
+name: "Free Membership",
+price: 0,
+billing: "forever",
+description: "Start meeting people and exploring MatcMatchlihly.",
+},
+premium: {
+name: "Premium Membership",
+price: 19.99,
+billing: "per month",
+description: "Personalized guidance throughout your dating journey.",
+},
+coach: {
+name: "Matchli Coach Partner",
+price: 50,
+billing: "per hour",
+description: "Join the Matchli coaching network.",
+},
+coaching: {
+name: "One-on-One Coaching",
+price: 25,
+billing: "one-time",
+description: "An individual session with a Matchli coach.",
+},
+"profile-review": {
+name: "Dating Profile Review",
+price: 15,
+billing: "one-time",
+description: "Feedback on your bio, photos and profile.",
+},
+assessment: {
+name: "Dating Assessment",
+price: 10,
+billing: "one-time",
+description: "Explore your goals and get next steps.",
+},
+relationship: {
+name: "Relationship Session",
+price: 25,
+billing: "one-time",
+description: "Coaching on communication and relationship goals.",
+},
 } satisfies Record<string, Product>;
 
 type ProductKey = keyof typeof products;
 
 const money = (value: number) =>
-new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
+value
+);
 
-const digits = (value: string, max: number) => value.replace(/\D/g, "").slice(0, max);
+const digits = (value: string, max: number) =>
+value.replace(/\D/g, "").slice(0, max);
+
+function validateExpiry(rawDigits: string): string | null {
+if (rawDigits.length !== 4) {
+return "Enter a complete MM/YY expiration date.";
+}
+
+const month = Number(rawDigits.slice(0, 2));
+const year = Number(rawDigits.slice(2, 4));
+
+if (month < 1 || month > 12) {
+return "Expiration month must be between 01 and 12.";
+}
+
+const now = new Date();
+const currentYear = now.getFullYear() % 100;
+const currentMonth = now.getMonth() + 1;
+
+if (year < currentYear || (year === currentYear && month < currentMonth)) {
+return "This card has expired. Use a future MM/YY date.";
+}
+
+return null;
+}
 
 function Field({
 label,
@@ -49,12 +112,22 @@ className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 fon
 }
 
 function CheckoutContent() {
-const requested = useSearchParams().get("plan") ?? "";
+const searchParams = useSearchParams();
+const requested = searchParams.get("plan") ?? "";
+const coachSlug = searchParams.get("coach") ?? "";
+
 const key: ProductKey = Object.hasOwn(products, requested)
 ? (requested as ProductKey)
 : "premium";
 const product = products[key];
 const paid = product.price > 0;
+
+const selectedCoach = coachSlug
+? coaches.find((coach) => coach.slug === coachSlug)
+: undefined;
+const orderTitle = selectedCoach
+? `${product.name} with ${selectedCoach.name}`
+: product.name;
 
 const [name, setName] = useState("");
 const [email, setEmail] = useState("");
@@ -64,23 +137,56 @@ const [cvc, setCvc] = useState("");
 const [status, setStatus] = useState<"idle" | "processing" | "done">("idle");
 const [error, setError] = useState("");
 
+const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+useEffect(() => {
+return () => {
+if (timerRef.current) {
+clearTimeout(timerRef.current);
+}
+};
+}, []);
+
+const fail = (message: string) => {
+setError(message);
+toast.error(message);
+};
+
 // Pretend payment: nothing is sent or saved.
-const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
 e.preventDefault();
 
-// Only the test card is accepted, so a real card is never used here.
-if (paid && card !== "4242424242424242") {
-setError("Card declined. Use the test card 4242 4242 4242 4242.");
+if (paid) {
+if (card !== "4242424242424242") {
+fail("Card declined. Use the test card 4242 4242 4242 4242.");
 return;
+}
+
+const expiryError = validateExpiry(expiry);
+if (expiryError) {
+fail(expiryError);
+return;
+}
+
+if (cvc.length < 3) {
+fail("Enter a valid 3- or 4-digit CVC.");
+return;
+}
 }
 
 setError("");
 setStatus("processing");
-setTimeout(() => {
+
+if (timerRef.current) {
+clearTimeout(timerRef.current);
+}
+
+timerRef.current = setTimeout(() => {
 setCard("");
 setExpiry("");
 setCvc("");
 setStatus("done");
+toast.success(paid ? "Payment successful" : "Membership activated");
 }, 1500);
 };
 
@@ -93,10 +199,9 @@ return (
 {paid ? "Payment successful" : "You're all set"}
 </h1>
 <p className="mt-3 text-slate-600">
-{product.name}, {money(product.price)} {product.billing}
+{orderTitle}, {money(product.price)} {product.billing}
 </p>
 <p className="mt-2 text-sm text-slate-500">Thank you, {name}.</p>
-<p className="mt-4 text-xs text-slate-500">Test mode: no money was taken.</p>
 <Link
 href="/subscribe/premium"
 className="mt-8 inline-block rounded-xl bg-linear-to-r from-blue-600 to-rose-500 px-7 py-3 font-semibold text-white"
@@ -120,10 +225,30 @@ Back to memberships
 
 <h1 className="mt-6 text-3xl font-bold text-slate-900">Checkout</h1>
 
-<form onSubmit={handleSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
+<form
+onSubmit={handleSubmit}
+className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]"
+>
 <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-<Field label="Full name" value={name} autoComplete="name" onChange={(e) => setName(e.target.value)} />
-<Field label="Email address" type="email" value={email} autoComplete="email" onChange={(e) => setEmail(e.target.value)} />
+<Field
+label="Full name"
+value={name}
+autoComplete="name"
+onChange={(e) => {
+if (error) setError("");
+setName(e.target.value);
+}}
+/>
+<Field
+label="Email address"
+type="email"
+value={email}
+autoComplete="email"
+onChange={(e) => {
+if (error) setError("");
+setEmail(e.target.value);
+}}
+/>
 
 {paid && (
 <>
@@ -132,34 +257,47 @@ Back to memberships
 Payment details
 </h2>
 <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-Test mode. Use card 4242 4242 4242 4242, any future date and any CVC.
+Test mode. Use card 4242 4242 4242 4242, any future date and any
+CVC.
 </p>
 <Field
 label="Card number"
 inputMode="numeric"
-autoComplete="off"
+autoComplete="cc-number"
 placeholder="4242 4242 4242 4242"
 value={card.replace(/(.{4})(?=.)/g, "$1 ")}
-onChange={(e) => setCard(digits(e.target.value, 16))}
+onChange={(e) => {
+if (error) setError("");
+setCard(digits(e.target.value, 16));
+}}
 />
 <div className="grid grid-cols-2 gap-4">
 <Field
 label="Expiry (MM/YY)"
 inputMode="numeric"
-autoComplete="off"
+autoComplete="cc-exp"
 placeholder="12/30"
-pattern="(0[1-9]|1[0-2])/[0-9]{2}"
-value={expiry.length > 2 ? `${expiry.slice(0, 2)}/${expiry.slice(2)}` : expiry}
-onChange={(e) => setExpiry(digits(e.target.value, 4))}
+value={
+expiry.length > 2
+? `${expiry.slice(0, 2)}/${expiry.slice(2)}`
+: expiry
+}
+onChange={(e) => {
+if (error) setError("");
+setExpiry(digits(e.target.value, 4));
+}}
 />
 <Field
 label="CVC"
 inputMode="numeric"
-autoComplete="off"
+autoComplete="cc-csc"
 placeholder="123"
 minLength={3}
 value={cvc}
-onChange={(e) => setCvc(digits(e.target.value, 4))}
+onChange={(e) => {
+if (error) setError("");
+setCvc(digits(e.target.value, 4));
+}}
 />
 </div>
 </>
@@ -174,14 +312,23 @@ onChange={(e) => setCvc(digits(e.target.value, 4))}
 
 <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
 <h2 className="text-xl font-bold text-slate-900">Order summary</h2>
-<p className="mt-5 font-semibold text-slate-800">{product.name}</p>
+<p className="mt-5 font-semibold text-slate-800">{orderTitle}</p>
+{selectedCoach && (
+<p className="mt-0.5 text-xs font-medium text-purple-700">
+{selectedCoach.title}
+</p>
+)}
 <p className="mt-1 text-sm text-slate-500">{product.description}</p>
 
 <div className="mt-5 flex items-baseline justify-between border-t border-slate-200 pt-5">
 <span className="font-bold text-slate-900">Total</span>
 <span>
-<span className="text-2xl font-bold text-slate-900">{money(product.price)}</span>
-<span className="ml-1 text-sm text-slate-500">{product.billing}</span>
+<span className="text-2xl font-bold text-slate-900">
+{money(product.price)}
+</span>
+<span className="ml-1 text-sm text-slate-500">
+{product.billing}
+</span>
 </span>
 </div>
 
@@ -207,7 +354,13 @@ export default function CheckoutPage() {
 return (
 <main className="min-h-screen bg-linear-to-br from-blue-50 via-white to-rose-50">
 <Navbar />
-<Suspense fallback={<p className="py-24 text-center text-slate-600">Loading checkout...</p>}>
+<Suspense
+fallback={
+<p className="py-24 text-center text-slate-600">
+Loading checkout...
+</p>
+}
+>
 <CheckoutContent />
 </Suspense>
 <Footer />
