@@ -8,7 +8,7 @@ const footerSections = [
 title: ' Matchli',
 links: [
 { label: 'Our Story', href: '/our-story' },
-{ label: 'Matchli Coaches', href: '/matchly-coaches' },
+{ label: 'Matchli Coaches', href: '/matchli-coaches' },
 { label: 'How Matchli Works', href: '/how-it-works' },
 { label: 'Our Mission', href: '/mission' },
 ],
