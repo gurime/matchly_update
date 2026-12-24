@@ -24,7 +24,6 @@ links: [
 },
 ],
 },
-
 {
 id: "community",
 label: "Community",
@@ -34,9 +33,6 @@ id: "groups",
 label: "Dating Groups",
 links: [
 { label: "Explore Groups", href: "/community/groups" },
-{ label: "Suggested Groups", href: "/community/groups/suggested" },
-{ label: "My Groups", href: "/community/groups/my-groups" },
-{ label: "Group Invitations", href: "/community/groups/invitations" },
 { label: "Create a Group", href: "/community/groups/create", premium: true },
 ],
 },
@@ -47,7 +43,6 @@ links: [
 { label: "Explore Events", href: "/community/events" },
 { label: "My Events", href: "/community/events/my-events" },
 { label: "Discussions", href: "/community/discussions" },
-{ label: "Meetups", href: "/community/meetups" },
 ],
 },
 ],
