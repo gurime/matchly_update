@@ -1,6 +1,5 @@
-import React from 'react'
 
-export default function page() {
+export default function Search() {
   return (
     <div>page</div>
   )
