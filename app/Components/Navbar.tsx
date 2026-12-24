@@ -13,7 +13,6 @@ import {
 getSupabaseBrowserClient,
 hasSupabaseConfig,
 } from "../utils/supabase/client";
-import { Lock } from "lucide-react";
 
 // Menus that only make sense once someone is signed in.
 const MEMBER_ONLY = new Set(["messages", "profile"]);
@@ -21,8 +20,7 @@ const MEMBER_ONLY = new Set(["messages", "profile"]);
 // Menus that are entirely part of the Premium membership
 // (shows a badge on the menu label). Individual links use `premium: true`
 // in NavigationData instead.
-const PREMIUM_MENUS = new Set(["guided-dating"]);
-
+const PREMIUM_MENUS = new Set<string>();
 // Where search submissions go.
 const SEARCH_PATH = "/discover/search";
 
@@ -265,7 +263,7 @@ sticky top-0 z-50 isolate w-full
 border-b border-slate-200/60
 bg-linear-to-r
 from-[#eff6ff]
-via-[#F5F0FF]
+via-brand-lavender
 to-[#FFF1F5]
 "
 >
@@ -293,13 +291,12 @@ loading="eager"
 <ul className="hidden items-center gap-1 md:flex">
 <li>
 <Link
-href={isPremium ? "/coaches" : "/subscribe/premium"}
-className="flex items-center gap-2 py-3.5 text-base font-medium"
+  href={isPremium ? "/coaches" : "/matchli-coaches"}
+  className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
-<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-Matchli Coaches
-</span>
-{!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
+  <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+    Matchli Coaches
+  </span>
 </Link>
 </li>
 
@@ -588,14 +585,12 @@ border-t border-slate-200 bg-white md:hidden
 <ul className="px-4 py-2">
 <li className="border-b border-slate-100">
 <Link
-href={isPremium ? "/coaches" : "/subscribe/premium"}
-onClick={() => setMobileOpen(false)}
-className="flex items-center gap-2 py-3.5 text-base font-medium"
+  href={isPremium ? "/coaches" : "/matchli-coaches"}
+  className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
-<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-Matchli Coaches
-</span>
-{!isPremium && <Lock className="h-4 w-4 text-rose-500" />}
+  <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+    Matchli Coaches
+  </span>
 </Link>
 </li>
 
@@ -783,7 +778,7 @@ return (
 // Shown while the URL is loading. Same height as the navbar, so the page doesn't jump.
 function NavbarFallback() {
 return (
-<header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-linear-to-r from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
+<header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-linear-to-r from-[#eff6ff] via-brand-lavender to-[#FFF1F5]">
 <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
 <Image
 src="/images/matchly_pro.png"

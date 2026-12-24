@@ -1,9 +1,6 @@
 import { NavMenuItem } from "../utils/Types";
 
 export const navMenuItems: NavMenuItem[] = [
-
-
-
 {
 id: "discover",
 label: "Discover",
@@ -22,12 +19,11 @@ links: [
 id: "search",
 label: "Find Matches",
 links: [
-{ label: "Advanced Search", href: "/discover/search",premium: true },
+{ label: "Advanced Search", href: "/discover/search", premium: true },
 ],
 },
 ],
 },
-
 
 {
 id: "community",
@@ -44,9 +40,6 @@ links: [
 { label: "Create a Group", href: "/community/groups/create", premium: true },
 ],
 },
-
-
-
 {
 id: "activities",
 label: "Social Activities",
@@ -59,7 +52,6 @@ links: [
 },
 ],
 },
-
 
 {
 id: "articles",
@@ -91,64 +83,39 @@ links: [
 ],
 },
 
-
-
 {
 id: "guided-dating",
 label: "Guided Dating",
-premium: true,
 sections: [
 {
 id: "journey",
 label: "My Dating Journey",
 links: [
-{
-label: "My Journey",
-href: "/journey",
-},
-{
-label: "Relationship Milestones",
-href: "/journey/milestones",
-},
-{
-label: "Relationship Goals",
-href: "/journey/goals",
-},
+{ label: "My Journey", href: "/journey" },
+{ label: "Relationship Milestones", href: "/journey/milestones" },
+{ label: "Relationship Goals", href: "/journey/goals" },
+// Kept unlocked so free users can view the funded dates showcase
+{ label: "Date Perks & Rewards", href: "/date-perks" },
 ],
 },
 {
 id: "coaching",
 label: "Dating Coaching",
 links: [
-{
-label: "Find a Coach",
-href: "/coaches",
-},
-{
-label: "My Coach",
-href: "/coaches/my-coach",
-},
+{ label: "Find a Coach", href: "/coaches", premium: true },
+{ label: "My Coach", href: "/coaches/my-coach", premium: true },
 ],
 },
 {
 id: "couples",
 label: "For Couples",
 links: [
-{
-label: "Our Space",
-href: "/couples",
-},
-{
-label: "Our Journey",
-href: "/couples/journey",
-},
+{ label: "Our Space", href: "/couples", premium: true },
+{ label: "Our Journey", href: "/couples/journey", premium: true },
 ],
 },
 ],
 },
-
-
-
 
 {
 id: "messages",
@@ -199,4 +166,3 @@ links: [
 ],
 },
 ];
-
