@@ -10,6 +10,7 @@ ArrowRight,
 Award,
 CalendarDays,
 } from "lucide-react";
+import Image from "next/image";
 
 // Builds a page for each coach ahead of time.
 export function generateStaticParams() {
@@ -81,12 +82,13 @@ Back to Coaches
 <div className="mt-10 rounded-3xl border border-gray-100 bg-white p-8 shadow-sm md:p-12">
 <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
 <div className="h-40 w-40 shrink-0 overflow-hidden rounded-3xl bg-purple-100 shadow-md">
-<img
+<Image
 src={coach.image}
 alt={`Portrait of ${coach.name}`}
 width={160}
 height={160}
 className="h-full w-full object-cover"
+fill
 />
 </div>
 

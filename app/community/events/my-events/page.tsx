@@ -94,7 +94,7 @@ My Events
 </div>
 
 <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-Your Saved &amp; RSVP&apos;d Events
+Your Saved Events
 </h1>
 <p className="mt-3 max-w-2xl text-slate-600">
 Keep track of the mixers, coffee walks, and coaching sessions

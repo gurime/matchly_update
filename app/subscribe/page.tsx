@@ -14,7 +14,7 @@
   <>
   <Navbar />
 
-  <main className="min-h-screen bg-linear-to-br from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
+  <main className="min-h-screen bg-linear-to-br from-[#eff6ff] via-brand-lavender to-[#FFF1F5]">
   <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
   <Suspense
   fallback={

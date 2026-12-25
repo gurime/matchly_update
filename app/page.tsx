@@ -1,12 +1,13 @@
 import Footer from "./Components/Footer";
 import Navbar from "./Components/Navbar";
-import Dashboard from "./Dashboard";
 
 export default function Home() {
   return (
     <>
     <Navbar/>
-    <Dashboard/>
+     <p className="text-3xl font-bold text-center mt-10 ">
+Home page
+    </p>
     <Footer/>
     </>
    

@@ -25,16 +25,19 @@ subtitle: "Find your connection.",
 price: "$0",
 period: "forever",
 description:
-"Explore Matchli, discover communities, and start making meaningful connections.",
+"Discover meaningful connections, explore communities, and get paired with a Matchli Coach to begin your dating journey.",
 icon: Heart,
 popular: false,
 features: [
 "Create and personalize your Matchli profile",
+"Get paired with a dedicated Matchli Coach",
+"Access introductory dating guidance",
 "Browse member profiles",
 "Send up to 10 Shoutouts per day",
 "Match and chat with mutual connections",
 "Explore and join free communities",
 "Participate in community conversations",
+"Read free dating and relationship articles",
 "Receive match and activity notifications",
 ],
 button: "Get Started Free",
@@ -46,22 +49,25 @@ subtitle: "Find your connection. Grow together.",
 price: "$19.99",
 period: "per month",
 description:
-"Get additional guidance, personalized experiences, and tools to help move your dating journey forward.",
+"Unlock personalized coaching, exclusive experiences, and advanced dating tools designed to help you build meaningful, lasting relationships.",
 icon: Sparkles,
 popular: true,
 features: [
 "Everything included in Free Membership",
-"Unlimited Shoutouts and connections",
+"Unlimited Boosts and connections",
 "See who's interested in you",
 "Advanced search and compatibility filters",
 "Create and manage your own communities",
 "Love Music: personalized music recommendations",
-"Personal Matchli dating coach and guidance",
+"Personalized one-on-one Matchli coaching",
+"Priority access to your assigned Matchli Coach",
+"Direct messaging with your Matchli Coach",
 "Exclusive dating workshops and virtual events",
 "Personalized dating journey with relationship milestones",
 "Private couples space to connect and grow together",
 "Matchli-sponsored dates and experiences at eligible milestones",
 "Ongoing relationship guidance as your connection grows",
+"Exclusive premium dating and relationship articles",
 ],
 button: "Go Premium",
 href: "/subscribe/checkout?plan=premium",
@@ -316,7 +322,7 @@ isCoach
 Join Our Network
 </p>
 <div className="flex center">
-    <p className="text-2xl font-extrabold text-purple-500 pr-2">
+<p className="text-2xl font-extrabold text-purple-500 pr-2">
 {plan.price }
 </p>
 <p className="text-2xl font-extrabold text-purple-500">

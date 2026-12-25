@@ -1,7 +1,12 @@
-import React from 'react'
+import Footer from '@/app/Components/Footer'
+import Navbar from '@/app/Components/Navbar'
 
 export default function page() {
   return (
-    <div>page</div>
+    <>
+    <Navbar/>
+    this the articles/[slug] page.tsx
+    <Footer/>
+    </>
   )
 }

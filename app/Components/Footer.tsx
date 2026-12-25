@@ -80,9 +80,11 @@ Intentional dating, built around real compatibility.
 </h2>
 
 <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-slate-600">
-Skip the endless swiping. Matchli pairs thoughtful prompts with
-guided insights to help you meet people who share your values and
-relationship goals.
+  Skip the endless swiping and take a more intentional approach
+  to dating. Matchly connects you with a dedicated Matchly Coach
+  who can help you build confidence, strengthen communication
+  skills, discover compatibility, and navigate your journey
+  toward a meaningful, lasting relationship.
 </p>
 
 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -148,11 +150,11 @@ sm:flex-row sm:items-center sm:justify-between sm:text-left
 "
 >
 <p className="text-sm text-slate-600">
-&copy; 2026 Matchli. All rights reserved.
+&copy; 2027 Matchli. All rights reserved.
 </p>
 
 <p className="text-sm font-medium text-slate-700">
-Crafted with care for meaningful connections.
+Matchli helps you find the right one.
 </p>
 </div>
 

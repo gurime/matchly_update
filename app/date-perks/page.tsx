@@ -96,6 +96,8 @@ src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=c
 alt="Elegant candlelit hotel dinner setting"
 className="absolute inset-0 h-full w-full object-cover opacity-40"
 fill
+sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+loading="eager"
 />
 <div className="absolute inset-0 bg-linear-to-br from-blue-950/80 via-slate-950/60 to-rose-950/80" />
 
@@ -202,6 +204,8 @@ src={tier.image}
 alt={tier.imageAlt}
 className="h-full w-full object-cover"
 fill
+sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+loading="eager"
 />
 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold tracking-wide text-slate-900">
 {tier.step}

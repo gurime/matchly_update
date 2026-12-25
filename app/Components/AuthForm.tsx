@@ -137,28 +137,33 @@ active
 }`;
 
 const freeFeatures = [
-"Create and personalize your Matchli profile",
-"Browse member profiles",
-"Send up to 10 Shoutouts per day",
-"Match and chat with mutual connections",
-"Explore and join free communities",
-"Participate in community conversations",
-"Receive match and activity notifications",
+  "Create and personalize your Matchli profile",
+  "Browse member profiles",
+  "Send up to 10 Boosts per day",
+  "Match and chat with mutual connections",
+  "Explore and join free communities",
+  "Participate in community conversations",
+  "Receive match and activity notifications",
+  "Get paired with a Matchli Coach",
+  "Access introductory dating guidance",
+  "Read free dating and relationship articles",
 ];
 
 const premiumFeatures = [
-"Everything included in Free Membership",
-"Unlimited Shoutouts and connections",
-"See who's interested in you",
-"Advanced search and compatibility filters",
-"Create and manage your own communities",
-"Love Music: personalized music recommendations",
-"Personal Matchli dating coach and guidance",
-"Exclusive dating workshops and virtual events",
-"Personalized dating journey with relationship milestones",
-"Private couples space to connect and grow together",
-"Matchli-sponsored dates and experiences at eligible milestones",
-"Ongoing relationship guidance as your connection grows",
+  "Everything included in Free Membership",
+  "Unlimited Boosts and connections",
+  "See who's interested in you",
+  "Advanced search and compatibility filters",
+  "Create and manage your own communities",
+  "Love Music: personalized music recommendations",
+  "Personalized one-on-one Matchli coaching",
+  "Priority access to your assigned Matchli Coach",
+  "Exclusive dating workshops and virtual events",
+  "Personalized dating journey with relationship milestones",
+  "Private couples space to connect and grow together",
+  "Matchli-sponsored dates and experiences at eligible milestones",
+  "Ongoing relationship guidance as your connection grows",
+  "Exclusive premium dating and relationship articles",
 ];
 
 return (

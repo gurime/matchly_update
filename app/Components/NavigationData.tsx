@@ -9,6 +9,7 @@ sections: [
 id: "people",
 label: "Discover People",
 links: [
+{ label: "Discover", href: "/discover" },
 { label: "For You", href: "/discover/for-you" },
 { label: "New Members", href: "/discover/new" },
 { label: "Nearby", href: "/discover/nearby" },
@@ -57,8 +58,6 @@ id: "discover-articles",
 label: "Explore Content",
 links: [
 { label: "Explore Articles", href: "/articles" },
-{ label: "Popular Articles", href: "/articles/popular" },
-{ label: "Articles by Coaches", href: "/articles/coaches" },
 ],
 },
 {
@@ -66,13 +65,6 @@ id: "my-articles",
 label: "My Reading",
 links: [
 { label: "Saved Articles", href: "/articles/saved" },
-],
-},
-{
-id: "premium-articles",
-label: "Exclusive Content",
-links: [
-{ label: "Premium Articles", href: "/articles/premium", premium: true },
 ],
 },
 ],

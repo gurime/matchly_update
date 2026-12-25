@@ -22,7 +22,7 @@ const MEMBER_ONLY = new Set(["messages", "profile"]);
 // in NavigationData instead.
 const PREMIUM_MENUS = new Set<string>();
 // Where search submissions go.
-const SEARCH_PATH = "/discover/search";
+const SEARCH_PATH = "/search";
 
 function PremiumBadge({ variant = "gradient" }: { variant?: "gradient" | "light" }) {
 return (

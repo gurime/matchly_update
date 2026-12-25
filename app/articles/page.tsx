@@ -4,6 +4,7 @@ export default function Articles() {
   return (
     <>
     <Navbar/>
+    this is the articles/page.tsx
     <Footer/>
     </>
   )
