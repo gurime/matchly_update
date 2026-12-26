@@ -138,11 +138,11 @@ active
 
 const freeFeatures = [
   "Create and personalize your Matchli profile",
-  "Browse member profiles",
+  "Browse and discover member profiles",
   "Send up to 10 Boosts per day",
   "Match and chat with mutual connections",
   "Explore and join free communities",
-  "Participate in community conversations",
+  "Participate in community discussions",
   "Receive match and activity notifications",
   "Get paired with a Matchli Coach",
   "Access introductory dating guidance",
@@ -151,21 +151,21 @@ const freeFeatures = [
 
 const premiumFeatures = [
   "Everything included in Free Membership",
-  "Unlimited Boosts and connections",
+  "Unlimited Boosts",
   "See who's interested in you",
   "Advanced search and compatibility filters",
   "Create and manage your own communities",
   "Love Music: personalized music recommendations",
   "Personalized one-on-one Matchli coaching",
   "Priority access to your assigned Matchli Coach",
+  "Direct messaging with your Matchli Coach",
   "Exclusive dating workshops and virtual events",
   "Personalized dating journey with relationship milestones",
   "Private couples space to connect and grow together",
   "Matchli-sponsored dates and experiences at eligible milestones",
-  "Ongoing relationship guidance as your connection grows",
+  "Ongoing relationship guidance",
   "Exclusive premium dating and relationship articles",
 ];
-
 return (
 <div className="w-full space-y-6">
 {mode === "signup" && (

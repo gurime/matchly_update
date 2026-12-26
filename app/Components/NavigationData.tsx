@@ -9,7 +9,6 @@ sections: [
 id: "people",
 label: "Discover People",
 links: [
-{ label: "Discover", href: "/discover" },
 { label: "For You", href: "/discover/for-you" },
 { label: "New Members", href: "/discover/new" },
 { label: "Nearby", href: "/discover/nearby" },

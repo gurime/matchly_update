@@ -18,28 +18,62 @@ Star,
 UserRound,
 } from "lucide-react";
 
+const freeFeatures = [
+"Create and personalize your Matchli profile",
+"Browse and discover member profiles",
+"Send up to 10 Boosts per day",
+"Match and chat with mutual connections",
+"Explore and join free communities",
+"Participate in community discussions",
+"Receive match and activity notifications",
+"Get paired with a Matchli Coach",
+"Access introductory dating guidance",
+"Read free dating and relationship articles",
+];
+
+const premiumFeatures = [
+"Everything included in Free Membership",
+"Unlimited Boosts",
+"See who's interested in you",
+"Advanced search and compatibility filters",
+"Create and manage your own communities",
+"Love Music: personalized music recommendations",
+"Personalized Matchli coaching guidance",
+"Direct messaging with your assigned Matchli Coach",
+"Priority access to your Matchli Coach",
+"Exclusive dating workshops and virtual events",
+"Personalized dating journeys and relationship milestones",
+"Private couples space to connect and grow together",
+"Access to sponsored dates and experiences when eligible",
+"Ongoing relationship guidance",
+"Exclusive premium dating and relationship articles",
+];
+
+const coachFeatures = [
+"Professional coaching profile and directory listing",
+"Dedicated Matchli Coach dashboard",
+"Connect with members seeking guidance",
+"Manage clients and coaching relationships",
+"Create personalized dating journeys",
+"Track relationship goals and milestones",
+"Schedule and manage coaching sessions",
+"Publish dating and relationship articles",
+"Create and host dating workshops",
+"Access exclusive coaching resources",
+];
+
 const plans = [
 {
 name: "Free",
-subtitle: "Find your connection.",
+subtitle: "Discover your connection.",
 price: "$0",
 period: "forever",
 description:
-"Discover meaningful connections, explore communities, and get paired with a Matchli Coach to begin your dating journey.",
+"Start your dating journey with meaningful connections, community access, and introductory guidance from a Matchli Coach.",
 icon: Heart,
 popular: false,
-features: [
-"Create and personalize your Matchli profile",
-"Get paired with a dedicated Matchli Coach",
-"Access introductory dating guidance",
-"Browse member profiles",
-"Send up to 10 Shoutouts per day",
-"Match and chat with mutual connections",
-"Explore and join free communities",
-"Participate in community conversations",
-"Read free dating and relationship articles",
-"Receive match and activity notifications",
-],
+coachPartner: false,
+features: freeFeatures,
 button: "Get Started Free",
 href: "/subscribe",
 },
@@ -49,26 +83,11 @@ subtitle: "Find your connection. Grow together.",
 price: "$19.99",
 period: "per month",
 description:
-"Unlock personalized coaching, exclusive experiences, and advanced dating tools designed to help you build meaningful, lasting relationships.",
+"Unlock advanced dating tools, personalized coaching, exclusive experiences, and ongoing relationship support.",
 icon: Sparkles,
 popular: true,
-features: [
-"Everything included in Free Membership",
-"Unlimited Boosts and connections",
-"See who's interested in you",
-"Advanced search and compatibility filters",
-"Create and manage your own communities",
-"Love Music: personalized music recommendations",
-"Personalized one-on-one Matchli coaching",
-"Priority access to your assigned Matchli Coach",
-"Direct messaging with your Matchli Coach",
-"Exclusive dating workshops and virtual events",
-"Personalized dating journey with relationship milestones",
-"Private couples space to connect and grow together",
-"Matchli-sponsored dates and experiences at eligible milestones",
-"Ongoing relationship guidance as your connection grows",
-"Exclusive premium dating and relationship articles",
-],
+coachPartner: false,
+features: premiumFeatures,
 button: "Go Premium",
 href: "/subscribe/checkout?plan=premium",
 },
@@ -76,26 +95,16 @@ href: "/subscribe/checkout?plan=premium",
 name: "Matchli Coach Partner",
 subtitle: "Guide connections. Inspire lasting relationships.",
 price: "$50",
-period: "Hour",
+period: "per hour",
 description:
-"Join Matchli as a dating and relationship coach. Connect with members, provide personalized guidance, and help meaningful relationships grow.",
+"Join the Matchli coaching network, manage clients, provide personalized guidance, and help members build meaningful relationships.",
 icon: HeartHandshake,
 coachPartner: true,
 popular: false,
-features: [
-"Professional coaching profile and directory listing",
-"Dedicated coach dashboard",
-"Connect with members seeking guidance",
-"Manage clients and coaching relationships",
-"Create personalized dating journeys",
-"Track relationship goals and milestones",
-"Schedule and manage coaching sessions",
-"Publish dating and relationship articles",
-"Access exclusive coaching resources",
-],
+features: coachFeatures,
 button: "Become a Coach Partner",
-href: "/coaches/partner"
-}
+href: "/coaches/partner",
+},
 ];
 
 const benefits = [
@@ -131,33 +140,32 @@ name: "One-on-One Coaching",
 icon: MessageCircle,
 price: "$25",
 description:
-"Get personalized dating advice and guidance from a Matchli coach in an individual session.",
-slug:"coaching",
-
+"Receive personalized dating guidance from a Matchli Coach in a private individual session.",
+slug: "coaching",
 },
 {
 name: "Dating Profile Review",
 icon: UserRound,
 price: "$15",
 description:
-"Receive feedback on your dating profile, bio, photos, and how you present yourself.",
-slug: "profile-review"
+"Get personalized feedback on your dating profile, photos, bio, and how you present yourself.",
+slug: "profile-review",
 },
 {
 name: "Dating Assessment",
 icon: ClipboardCheck,
 price: "$10",
 description:
-"Explore your dating goals, identify areas for growth, and receive recommended next steps.",
-slug: 'assessment'
+"Discover your dating goals, identify opportunities for growth, and receive recommended next steps.",
+slug: "assessment",
 },
 {
-name: "Relationship Session",
+name: "Relationship Coaching",
 icon: Heart,
 price: "$25",
 description:
-"Work with a coach on communication, expectations, and building healthy relationship goals.",
-slug: "relationship"
+"Work with a Matchli Coach on communication, relationship goals, expectations, and building a stronger connection.",
+slug: "relationship",
 },
 ];
 
@@ -183,9 +191,9 @@ answer:
 "Interested professionals can submit an application. Matchli can review their professional background, qualifications, and coaching experience before accepting them into the network.",
 },
 {
-question: "Does Premium include unlimited private coaching sessions?",
+question: "What coaching is included with Premium?",
 answer:
-"Premium provides access to the Matchli guided coaching experience. Individual private coaching sessions may be offered separately, depending on coach availability and services.",
+"Premium includes personalized dating guidance, direct messaging with your assigned Matchli Coach, relationship milestones, and access to exclusive workshops. Private coaching sessions are purchased separately.",
 },
 {
 question: "Can I purchase individual coaching services?",
@@ -204,7 +212,7 @@ return (
 <>
 <Navbar />
 
-<main className="min-h-screen bg-linear-to-b from-[#eff6ff] via-[#F5F0FF] to-[#FFF1F5]">
+<main className="min-h-screen bg-linear-to-b from-[#eff6ff] via-brand-lavender to-[#FFF1F5]">
 
 {/* HERO SECTION */}
 
@@ -256,7 +264,7 @@ Get Started Free
 <div className="mx-auto max-w-7xl">
 <div className="mb-14 text-center">
 <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-500">
-Membership options
+Explore Matchli.
 </p>
 
 <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
@@ -315,22 +323,24 @@ isCoach
 <p className="mt-1 text-sm font-medium text-slate-500">
 {plan.subtitle}
 </p>
-
 {isCoach ? (
 <div className="mt-6">
 <p className="text-2xl font-extrabold text-purple-700">
 Join Our Network
 </p>
-<div className="flex center">
-<p className="text-2xl font-extrabold text-purple-500 pr-2">
-{plan.price }
-</p>
-<p className="text-2xl font-extrabold text-purple-500">
-{plan.period }
-</p></div>
+
+<div className="mt-2 flex items-baseline gap-2">
+<span className="text-4xl font-extrabold text-purple-600">
+{plan.price}
+</span>
+
+<span className="text-sm text-purple-600">
+{plan.period}
+</span>
+</div>
 
 <p className="mt-1 text-sm text-purple-600">
-Professional coach application
+Potential coaching earnings
 </p>
 </div>
 ) : (
@@ -338,6 +348,7 @@ Professional coach application
 <span className="text-4xl font-extrabold tracking-tight text-slate-900">
 {plan.price}
 </span>
+
 <span className="text-sm text-slate-500">
 {plan.period}
 </span>

@@ -291,12 +291,12 @@ loading="eager"
 <ul className="hidden items-center gap-1 md:flex">
 <li>
 <Link
-  href={isPremium ? "/coaches" : "/matchli-coaches"}
-  className="flex items-center gap-2 py-3.5 text-base font-medium"
+href={isPremium ? "/coaches" : "/matchli-coaches"}
+className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
-  <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-    Matchli Coaches
-  </span>
+<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+Matchli Coaches
+</span>
 </Link>
 </li>
 
@@ -585,12 +585,12 @@ border-t border-slate-200 bg-white md:hidden
 <ul className="px-4 py-2">
 <li className="border-b border-slate-100">
 <Link
-  href={isPremium ? "/coaches" : "/matchli-coaches"}
-  className="flex items-center gap-2 py-3.5 text-base font-medium"
+href={isPremium ? "/coaches" : "/matchli-coaches"}
+className="flex items-center gap-2 py-3.5 text-base font-medium"
 >
-  <span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
-    Matchli Coaches
-  </span>
+<span className="bg-linear-to-r from-blue-600 to-rose-500 bg-clip-text text-transparent">
+Matchli Coaches
+</span>
 </Link>
 </li>
 
